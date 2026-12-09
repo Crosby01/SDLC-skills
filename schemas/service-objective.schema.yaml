@@ -1,0 +1,36 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: SDLC Service Level Objective
+type: object
+required: [objective_id, service, sli, measurement_source, evaluation_window, status, owner]
+properties:
+  objective_id: { type: string, minLength: 1 }
+  service: { type: string, minLength: 1 }
+  workflow: { type: string }
+  sli:
+    type: object
+    required: [name, definition, unit]
+    properties:
+      name: { type: string, minLength: 1 }
+      definition: { type: string, minLength: 1 }
+      good_event: { type: string }
+      total_event_population: { type: string }
+      unit: { type: string, minLength: 1 }
+      direction: { enum: [higher_is_better, lower_is_better, within_range] }
+    additionalProperties: false
+  target:
+    type: object
+    properties:
+      value: { type: [number, string] }
+      description: { type: string }
+      target_type: { enum: [internal_objective, contractual_sla, regulatory_requirement, proposed] }
+      approved_by: { type: string }
+      approved_at: { type: string, format: date-time }
+    additionalProperties: false
+  evaluation_window: { type: string, minLength: 1 }
+  measurement_source: { type: string, minLength: 1 }
+  exclusions: { type: array, items: { type: string } }
+  owner: { type: string, minLength: 1 }
+  status: { enum: [draft, proposed, approved, active, retired] }
+  review_date: { type: string, format: date }
+  limitations: { type: array, items: { type: string } }
+additionalProperties: false

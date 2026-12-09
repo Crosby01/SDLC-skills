@@ -7,9 +7,9 @@ A reusable, evidence-driven engineering playbook and orchestration specification
 - `ORCHESTRATOR.md` — Master operating model, lifecycle, delegation, governance, and state management.
 - `ENGINEERING-STANDARDS.md` — reusable engineering defaults and exception policy.
 - `QUALITY-GATES.md` — evidence-based quality gate policy.
-- `schemas/` — machine-readable contracts for projects, gates, skills, agent tasks, architecture decisions, and gate runs.
+- `schemas/` — machine-readable contracts for projects, gates, skills, agent tasks, architecture decisions, gate runs, and service objectives.
 - `skills/` — specialist procedures and supporting references.
-- `templates/` — repeatable project, design, research, decision, testing, security, and release artifacts.
+- `templates/` — repeatable project, design, research, decision, testing, security, release, observability, and maintenance artifacts.
 - `project-registry/` — central index of product workspaces and repositories.
 - `evaluations/` — skill tests, regression cases, pilot results, and failure records.
 - `integrations/` — integration guidance for connected tools and development environments.
@@ -28,6 +28,8 @@ A reusable, evidence-driven engineering playbook and orchestration specification
 | `07-testing-quality-assurance` | Establish risk-based test strategy, design and execute tests, manage defects, verify quality gates, and report release confidence. |
 | `08-security-engineering` | Identify and reduce application/security risks through threat modeling, secure design, verification, vulnerability handling, and security release review. |
 | `09-devops-release` | Build reproducible CI/CD, environment and infrastructure workflows, deployment controls, release plans, and recovery procedures. |
+| `10-observability-performance` | Make system behavior measurable and operable through telemetry, service objectives, alerting, performance analysis, capacity planning, and reliability improvements. |
+| `11-maintenance-improvement` | Sustain software after release through lifecycle maintenance, technical health management, incident learning, upgrades, debt reduction, and controlled improvement. |
 
 ## Responsibility boundaries
 
@@ -40,8 +42,10 @@ A reusable, evidence-driven engineering playbook and orchestration specification
 - Testing & QA provides independent, risk-based verification and quality evidence.
 - Security Engineering identifies and validates security risks and required controls; it does not claim that a scan alone makes a system secure.
 - DevOps & Release provides repeatable delivery and deployment controls; it does not unilaterally authorize production releases.
+- Observability & Performance provides telemetry, service health, performance and reliability insight; it does not substitute dashboards for user-impact validation or incident ownership.
+- Maintenance & Improvement coordinates the ongoing technical health and improvement lifecycle; it does not take over product prioritization, security approval, or release authorization.
 
-These functions collaborate iteratively. A quality finding can send work back to requirements, design, architecture, implementation, or security.
+These functions collaborate iteratively. Operational signals, incidents, customer feedback, defects, and maintenance findings can send work back to product discovery, requirements, design, architecture, implementation, testing, security, or release planning.
 
 ## How to use a skill
 
