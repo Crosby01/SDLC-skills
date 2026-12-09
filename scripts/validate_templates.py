@@ -25,7 +25,7 @@ CONTRACTS: dict[str, tuple[str, ...]] = {
     ),
     "templates/architecture-decisions/ADR-TEMPLATE.md": (
         "ADR-NNN", "PROPOSED", "ACCEPTED", "REJECTED", "SUPERSEDED",
-        "Date:", "Context", "Decision", "Options considered", "Positive",
+        "**Date:**", "Context", "Decision", "Options considered", "Positive",
         "Negative", "Revisit conditions",
     ),
     "templates/observability-performance/SLI-SLO-CATALOG.md": (
