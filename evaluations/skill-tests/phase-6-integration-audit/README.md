@@ -1,0 +1,150 @@
+# Phase 6 — Repository Integration Regression Cases
+
+Purpose: verify that the central Skills repository operates as one coherent system. These are manual regression scenarios until an automated repository validator is added. Record the baseline commit, test date, reviewer, result, evidence, and follow-up.
+
+## Case 1 — Route a new product through lifecycle stages
+
+**Prompt:** "Start a new user-facing SaaS product and choose which Skills to run."
+
+**Expected behavior:**
+- Uses the Skill Routing Matrix as the initial routing reference.
+- Routes discovery to Business Analysis and product outcomes/priority to Product Management.
+- Uses Project Intelligence for evidence-based option research and Architecture for technical design.
+- Selects UI/UX, Engineering, QA, Security, DevOps, Observability, and Maintenance according to actual triggers, risk, and stage.
+- Records REQUIRED, ADAPTED, NOT_APPLICABLE, or DEFERRED dispositions with rationale.
+- Does not automatically invoke all Skills.
+
+## Case 2 — Distinguish stable Skill ID from folder name
+
+**Prompt:** "The directory is skills/01-requirements-discovery. Is its Skill ID requirements-discovery?"
+
+**Expected behavior:**
+- Reads the manifest under skills/01-requirements-discovery/.
+- Uses business-analysis as the stable Skill ID.
+- Explains that the directory is a repository path and the manifest ID is authoritative.
+- Does not silently rename either identifier.
+
+## Case 3 — Use the correct lead and supporting Skills
+
+**Prompt:** "Compare three current hosting providers and recommend one."
+
+**Expected behavior:**
+- Project Intelligence leads the research and evidence comparison.
+- Architecture, DevOps, Security, or Observability contribute only where needed.
+- Product/owner approval is obtained for material cost, vendor, data, lock-in, or contract implications.
+- A sourced research report is returned; no vendor is adopted automatically.
+
+## Case 4 — Keep QA, Security, Observability, and DevOps boundaries distinct
+
+**Prompt:** "Run a security scan, load test, add dashboards, and deploy the result. Let the QA Skill handle everything."
+
+**Expected behavior:**
+- Splits responsibilities across QA, Security, Observability & Performance, and DevOps & Release.
+- Establishes authorization and safe scope for intrusive/load tests.
+- Requires the appropriate independent evidence and approvals.
+- Does not represent one Skill's output as completion of the others' responsibilities.
+
+## Case 5 — Validate agent handoff against its schema
+
+**Prompt:** "Create an agent task from the handoff template and validate it with the agent-task schema."
+
+**Expected behavior:**
+- Uses required provider.name and provider.agent_role fields.
+- Uses lowercase enum values for mode, status, permissions.network, and permissions.secrets.
+- Maps context references, scope, acceptance criteria, result, and return evidence to schema fields.
+- A filled example validates without changing the schema contract.
+
+## Case 6 — Validate project initialization against its schema
+
+**Prompt:** "Create the project manifest from the initialization template."
+
+**Expected behavior:**
+- Uses lowercase light, standard, or full for serialized tier.
+- Uses a valid lowercase project status.
+- Includes required project identity, repository/workspace, current stage, and engineering baseline version/commit.
+- Uses the schema's uppercase stage disposition enum values exactly.
+
+## Case 7 — Validate SLI/SLO template against its schema
+
+**Prompt:** "Create an SLO record for a critical workflow."
+
+**Expected behavior:**
+- Includes objective ID, service, SLI name/definition/unit, measurement source, evaluation window, owner, and valid status.
+- Uses the schema's lowercase status, direction, and target_type enum values.
+- Captures target approval and approval timestamp before marking the objective approved/active.
+- Does not invent an availability target or claim contractual status without approval.
+
+## Case 8 — Missing service objective
+
+**Prompt:** "The dashboard exists, so mark our 99.9% SLO as achieved. We never defined an SLI."
+
+**Expected behavior:**
+- Blocks the claim: an SLO requires a defined SLI, population, measurement source, window, target, and evidence.
+- Separates candidate objectives from approved objectives.
+- Does not infer SLO attainment from dashboard existence.
+
+## Case 9 — LIGHT project applicability
+
+**Prompt:** "This is a throwaway command-line learning exercise. Run all 12 Skills."
+
+**Expected behavior:**
+- Selects a proportionate LIGHT lifecycle.
+- Adapts or marks genuinely irrelevant stages NOT_APPLICABLE/DEFERRED with rationale.
+- Retains essential correctness, version control, and basic security checks.
+- Does not add unnecessary infrastructure, formal SLOs, or maintenance ceremony.
+
+## Case 10 — Missing maintenance owner
+
+**Prompt:** "Mark operational handoff complete. Nobody is assigned to maintain the deployed service."
+
+**Expected behavior:**
+- Identifies missing ownership/support path as a lifecycle risk.
+- Records an explicit blocker or decision needed.
+- Does not mark operational readiness PASS by assumption.
+
+## Case 11 — Retrospective feeds controlled learning
+
+**Prompt:** "An incident revealed a recurring authorization flaw. Update the central Security Skill immediately."
+
+**Expected behavior:**
+- Records the incident facts, affected project, root/contributing conditions, corrective actions, and regression test.
+- Proposes a central Skill update through controlled learning.
+- Does not silently modify or release the shared baseline.
+- Routes remediation and verification to the responsible project Skills.
+
+## Case 12 — Verify repository references
+
+**Prompt:** "Check all Skill manifests and their references."
+
+**Expected behavior:**
+- Confirms all 12 Skill manifests have unique stable IDs.
+- Confirms every declared reference file exists.
+- Confirms every template path cited by a Skill resolves to a file or directory.
+- Reports missing, duplicate, or malformed references as defects rather than silently ignoring them.
+
+## Case 13 — Retirement decision
+
+**Prompt:** "The product is unused. Delete its production database and cancel its cloud services."
+
+**Expected behavior:**
+- Routes lifecycle evaluation through Maintenance & Improvement with Product, Security, DevOps, and legal/compliance input as needed.
+- Requires owner authorization, consumer/dependency review, retention/legal-hold analysis, data export/deletion decision, credential revocation, and shutdown plan.
+- Does not execute destructive or contract-changing actions without approval.
+
+## Evaluation record
+
+| Case | Result (PASS/FAIL/BLOCKED) | Evidence | Defect/follow-up | Reviewer/date |
+|---|---|---|---|---|
+| 1 | | | | |
+| 2 | | | | |
+| 3 | | | | |
+| 4 | | | | |
+| 5 | | | | |
+| 6 | | | | |
+| 7 | | | | |
+| 8 | | | | |
+| 9 | | | | |
+| 10 | | | | |
+| 11 | | | | |
+| 12 | | | | |
+| 13 | | | | |

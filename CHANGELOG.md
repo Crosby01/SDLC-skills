@@ -4,6 +4,12 @@ All notable changes to this repository are recorded here.
 
 ## Unreleased
 
+### Integration
+- Added a lifecycle-to-Skill routing matrix with primary/supporting role boundaries and evidence handoffs for all 12 Skills.
+- Aligned project initialization, agent handoff, and SLI/SLO templates with their machine-readable schema enum values and required fields.
+- Expanded quality gate families for performance/reliability, ongoing lifecycle health, and retirement readiness.
+- Added Phase 6 manual integration regression cases.
+
 ### Added
 - Observability & Performance skill for telemetry design, service indicators/objectives, alerting, incident diagnostics, performance analysis, capacity, and reliability improvement.
 - Maintenance & Continuous Improvement skill for lifecycle ownership, technical health, dependency/platform maintenance, incident learning, technical debt, and controlled improvement.

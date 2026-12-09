@@ -5,9 +5,10 @@
 - Task ID:
 - Stage:
 - Priority:
-- Provider/agent:
+- Provider name:
+- Agent role:
 - Model/version (if known):
-- Mode: MANUAL / GITHUB_EVENT / API_ORCHESTRATED
+- Mode: `manual` / `github_event` / `api_orchestrated`
 - Product repository:
 - Base branch:
 - Working branch:
@@ -15,7 +16,7 @@
 - Assigned to:
 - Handoff date:
 - Return target/deadline (if relevant):
-- Status: PROPOSED / APPROVED / DISPATCHED / IN_PROGRESS / RETURNED / REVIEWED / ACCEPTED / REWORK / REJECTED / BLOCKED / CANCELLED
+- Status: `proposed` / `approved` / `dispatched` / `in_progress` / `returned` / `reviewed` / `accepted` / `rework` / `rejected` / `blocked` / `cancelled`
 
 ## Objective
 Describe one bounded outcome and why this agent/tool is appropriate for the task.
@@ -26,6 +27,7 @@ Link only the relevant requirements, designs, ADRs, issues, and files. Include t
 - Product requirements:
 - Relevant decisions:
 - Research and source links:
+- Context references (serialized as `context_refs`):
 - Input files and versions/commit:
 - Repository and branch:
 
@@ -60,11 +62,13 @@ Link only the relevant requirements, designs, ADRs, issues, and files. Include t
 - Other assumptions:
 
 ## Permissions
-- Network: NONE / APPROVED_ONLY / UNRESTRICTED
-- Secrets: NONE / EXPLICITLY_SCOPED
+- Network: `none` / `approved_only` / `unrestricted`
+- Secrets: `none` / `explicitly_scoped`
 - Merge: false unless explicitly authorized
 - Production: false unless explicitly authorized
 - Other permissions and limitations:
+
+Use the exact lowercase enum values shown above when creating the structured record in `schemas/agent-task.schema.yaml`. Provider name maps to `provider.name`; Agent role maps to `provider.agent_role`; Model/version maps to `provider.model`.
 
 ## Required return package
 - Summary of work and decisions made.

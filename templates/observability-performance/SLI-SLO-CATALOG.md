@@ -1,19 +1,36 @@
-# Service Indicator and Objective Catalog
+# Service Indicator and Objective Record
 
+Use one record per service objective. Keep candidate targets separate from approved objectives. The structured field names and enum values below align with `schemas/service-objective.schema.yaml`.
+
+## Identity and ownership
+- Objective ID:
 - Service:
+- Workflow (if applicable):
 - Product/workflow owner:
 - Technical owner:
-- Version/date:
-- Status: DRAFT / PROPOSED / APPROVED / RETIRED
+- Review date:
+- Status: `draft` / `proposed` / `approved` / `active` / `retired`
 
-## Service scope
-- User-visible service/workflow:
-- Included population/regions/tenants:
+## Service Level Indicator (SLI)
+- Name:
+- Definition:
+- Good event:
+- Total event population:
+- Unit:
+- Direction: `higher_is_better` / `lower_is_better` / `within_range`
+- Measurement source:
+- Evaluation window:
 - Exclusions and rationale:
 
-## Indicator and objective definitions
-| ID | SLI | Good event / total population | Measurement source | Target | Window | Owner | Approval status |
-|---|---|---|---|---|---|---|---|
+## Target and approval
+- Target value:
+- Target description:
+- Target type: `internal_objective` / `contractual_sla` / `regulatory_requirement` / `proposed`
+- Approved by:
+- Approved at (ISO 8601):
+- Evidence/approval reference:
+
+Do not mark an objective `approved` or `active` without the appropriate owner approval. An internal objective is not automatically a contractual SLA or regulatory requirement.
 
 ## Error budget policy (if adopted)
 - Calculation:
@@ -28,7 +45,8 @@
 - Sampling:
 - Known bias:
 - Changes that invalidate comparison:
+- Retention/access constraints:
 
 ## Review history
-| Date | Change | Rationale | Approved by |
-|---|---|---|---|
+| Date | Change | Rationale | Approved by | Evidence |
+|---|---|---|---|---|

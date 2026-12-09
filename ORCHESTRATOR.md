@@ -64,7 +64,7 @@ The orchestrator evaluates and coordinates these stages. A stage may be `REQUIRE
 13. Maintenance, feedback, and continuous improvement.
 14. Retrospective and controlled learning.
 
-Do not force a strictly linear sequence where iteration is useful. For example, research may revisit requirements, UX and architecture may inform one another, and implementation prototypes may expose feasibility constraints. Record dependencies, stage dispositions, decisions, and required gates.
+Do not force a strictly linear sequence where iteration is useful. For example, research may revisit requirements, UX and architecture may inform one another, and implementation prototypes may expose feasibility constraints. Record dependencies, stage dispositions, decisions, and required gates. Use the Skill Routing Matrix to resolve the primary owner, supporting capabilities, and expected evidence for each lifecycle stage.
 
 ## 5. Business analysis, product management, and project intelligence
 
@@ -127,7 +127,17 @@ Tier is a minimum process profile, not a risk ceiling. A small application can r
 
 ## 7. Specialist routing and agent handoffs
 
-The orchestrator selects specialist Skills based on the project, tier, stage, risks, and requested outcome. A specialist may be an instruction playbook, a human, an AI agent, or an external tool.
+The orchestrator selects specialist Skills based on the project, tier, lifecycle stage, risk, triggers, and requested outcome. Use `orchestrator/skill-routing/SKILL-ROUTING-MATRIX.md` as the default routing map. The matrix identifies likely lead and supporting Skills, but it does not force every project through every Skill. A stage may use one Skill, several collaborating Skills, or a documented `ADAPTED`, `NOT_APPLICABLE`, or `DEFERRED` disposition. A specialist may be an instruction playbook, a human, an AI agent, or an external tool.
+
+Before invoking a Skill:
+1. Confirm its trigger applies and that its required inputs are available or explicitly blocked.
+2. Read its `SKILL.md` for the full procedure, role boundaries, quality checks, and safety rules.
+3. Read its `skill.yaml` for machine-readable identity, triggers, inputs, outputs, tools, references, and limitations.
+4. Select one accountable lead for the work item and name supporting Skills only where their distinct expertise is needed.
+5. Define the output, acceptance criteria, evidence, handoffs, and applicable gate before work begins.
+6. Record the Skill ID and version in the task or stage record. Keep the project's pinned baseline unchanged unless an upgrade is approved.
+
+The routing matrix is a starting point, not a substitute for project-specific judgment. If no Skill clearly fits, record the capability gap and propose a bounded addition through controlled learning; do not silently stretch an unrelated Skill.
 
 For every delegated task, create a handoff package containing:
 - Project ID, repository, base branch, and working branch.
@@ -142,7 +152,7 @@ For every delegated task, create a handoff package containing:
 
 Record the assigned agent/tool, model or version when known, handoff timestamp, returned artifacts, commit/PR, validation result, and unresolved issues. Treat external-agent output as untrusted work product until reviewed and tested.
 
-Use the provider-neutral contract in `schemas/agent-task.schema.yaml` and `templates/agent-handoff/AGENT-TASK.md`.
+Use the provider-neutral contract in `schemas/agent-task.schema.yaml` and `templates/agent-handoff/AGENT-TASK.md`. The handoff template's enum values and field names must match the schema exactly; when converting prose to structured records, use the schema's lowercase enum values and the required provider fields.
 
 Supported operating modes:
 - **MANUAL:** orchestrator prepares a handoff package; the owner opens the chosen agent and submits it.
