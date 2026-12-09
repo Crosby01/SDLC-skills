@@ -1,0 +1,30 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: SDLC Project Record
+type: object
+required: [id, name, repository, workspace, tier, status, current_stage, engineering_baseline]
+properties:
+  id:
+    type: string
+    pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+  name: { type: string, minLength: 1 }
+  repository: { type: string, description: "GitHub owner/repository" }
+  workspace: { type: string, description: "Product ChatGPT Project or equivalent workspace" }
+  tier: { enum: [light, standard, full] }
+  status: { enum: [proposed, active, paused, blocked, completed, archived] }
+  current_stage: { type: string }
+  engineering_baseline:
+    type: object
+    required: [version, commit]
+    properties:
+      version: { type: string }
+      commit: { type: string, minLength: 7 }
+  quality:
+    type: object
+    properties:
+      latest_gate: { type: string }
+      result: { enum: [pass, rework, blocked] }
+      evidence: { type: array, items: { type: string } }
+  blockers: { type: array, items: { type: string } }
+  approvals: { type: array, items: { type: string } }
+  updated_at: { type: string, format: date }
+additionalProperties: false

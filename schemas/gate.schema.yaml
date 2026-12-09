@@ -1,0 +1,33 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: SDLC Quality Gate
+type: object
+required: [gate_id, stage, tiers, checks, result]
+properties:
+  gate_id: { type: string }
+  stage: { type: string }
+  tiers:
+    type: array
+    items: { enum: [light, standard, full] }
+  checks:
+    type: array
+    items:
+      type: object
+      required: [id, required, pass_condition]
+      properties:
+        id: { type: string }
+        description: { type: string }
+        required: { type: boolean }
+        command: { type: string }
+        evidence: { type: string }
+        pass_condition: { type: string }
+        timeout_seconds: { type: integer, minimum: 1 }
+      additionalProperties: false
+  result:
+    type: object
+    required: [allowed_values]
+    properties:
+      allowed_values:
+        type: array
+        items: { enum: [PASS, REWORK, BLOCKED] }
+      evidence_required: { type: boolean, default: true }
+additionalProperties: false
