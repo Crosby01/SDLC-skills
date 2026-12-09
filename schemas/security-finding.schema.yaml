@@ -1,0 +1,45 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: SDLC Security Finding
+type: object
+required: [finding_id, title, status, affected_component, reported_at, severity, description]
+properties:
+  finding_id: { type: string, minLength: 1 }
+  title: { type: string, minLength: 1 }
+  source: { type: string }
+  reported_at: { type: string, format: date-time }
+  affected_component: { type: string }
+  affected_version: { type: string }
+  affected_commit: { type: string }
+  environment: { type: string }
+  severity: { enum: [critical, high, medium, low, informational, unknown] }
+  priority: { enum: [urgent, high, normal, low, deferred] }
+  status:
+    enum: [NEW, TRIAGED, IN_PROGRESS, FIXED, VERIFIED, CLOSED, FALSE_POSITIVE, RISK_ACCEPTED, DEFERRED]
+  description: { type: string }
+  affected_assets: { type: array, items: { type: string } }
+  exploitability: { type: string }
+  impact: { type: string }
+  evidence: { type: array, items: { type: string } }
+  remediation: { type: string }
+  compensating_controls: { type: array, items: { type: string } }
+  owner: { type: string }
+  due_date: { type: string, format: date }
+  verification:
+    type: object
+    properties:
+      commit: { type: string }
+      result: { enum: [PASS, FAIL, BLOCKED, NOT_RUN] }
+      evidence: { type: array, items: { type: string } }
+      verified_by: { type: string }
+      verified_at: { type: string, format: date-time }
+    additionalProperties: false
+  risk_acceptance:
+    type: object
+    properties:
+      rationale: { type: string }
+      scope: { type: string }
+      approver: { type: string }
+      approval_reference: { type: string }
+      expires_at: { type: string, format: date }
+    additionalProperties: false
+additionalProperties: false

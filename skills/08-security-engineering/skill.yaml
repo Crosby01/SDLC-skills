@@ -1,0 +1,52 @@
+skill_id: security-engineering
+name: Security Engineering
+version: 0.1.0
+purpose: Identify, assess, reduce, and verify application and delivery security risks across the software lifecycle.
+triggers:
+  - Project intake, architecture, or security requirements review
+  - Authentication, authorization, sensitive data, payment, upload, or integration work
+  - Dependency, infrastructure, or secret changes
+  - Vulnerability/advisory or security incident
+  - Pre-release security assessment
+inputs:
+  - Project tier, users, data classification, and security requirements
+  - Architecture, trust boundaries, API/data flows, identity model
+  - Code, dependencies, CI/CD, infrastructure, and vendor configuration
+  - Prior findings, incidents, scans, and policies
+outputs:
+  - Security context and threat model
+  - Testable security requirements and control recommendations
+  - Review findings and risk assessments
+  - Security scan/test evidence and limitations
+  - Remediation and retest records
+  - Security release assessment and residual risk
+procedure:
+  - Establish assets, data, identities, entry points, and threat context
+  - Model threats and abuse paths
+  - Define security requirements and controls
+  - Review architecture, code, configuration, and dependencies
+  - Perform authorized security verification
+  - Triage findings by severity, exposure, and impact
+  - Coordinate fixes and verify remediation
+  - Assess release posture and residual risk
+  - Support authorized incident learning
+quality_checks:
+  - Threats are tied to actual system boundaries and assets
+  - Authentication, authorization, and data isolation are distinguished
+  - Findings have evidence, context, severity, owner, and disposition
+  - Scans/tests identify scope, commit, tool version, and limitations
+  - Fixes are retested
+  - Residual risks require authorized acceptance
+  - No unsupported compliance/security certification claims
+tools:
+  - Project-approved SAST, DAST, SCA, secret and infrastructure scanners
+  - Threat modeling and vulnerability management tools
+  - Authorized test environments
+references:
+  - references/threat-modeling-and-security-requirements.md
+  - references/application-security-verification.md
+  - references/vulnerability-management-and-incidents.md
+limitations:
+  - Does not certify regulatory/legal compliance
+  - Does not authorize intrusive or production security testing
+  - Does not accept material security risk on behalf of the owner
