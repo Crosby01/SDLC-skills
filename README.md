@@ -7,13 +7,14 @@ A reusable, evidence-driven engineering playbook and orchestration specification
 - `ORCHESTRATOR.md` — Master operating model, lifecycle, delegation, governance, and state management.
 - `ENGINEERING-STANDARDS.md` — reusable engineering defaults and exception policy.
 - `QUALITY-GATES.md` — evidence-based quality gate policy.
-- `schemas/` — machine-readable contracts for projects, gates, skills, agent tasks, architecture decisions, gate runs, and service objectives.
+- `schemas/` — machine-readable contracts for projects, gates, skills, agent tasks, architecture decisions, gate runs, security findings, and service objectives.
 - `orchestrator/skill-routing/SKILL-ROUTING-MATRIX.md` — lifecycle-to-Skill routing, collaboration boundaries, and evidence handoffs.
-- `skills/` — specialist procedures and supporting references.
+- `skills/` — 12 specialist procedures and supporting references.
 - `templates/` — repeatable project, design, research, decision, testing, security, release, observability, and maintenance artifacts.
 - `project-registry/` — central index of product workspaces and repositories.
 - `evaluations/` — skill tests, regression cases, pilot results, and failure records.
 - `integrations/` — integration guidance for connected tools and development environments.
+- `scripts/validate_repository.py` — validates schema definitions, Skill manifests, stable IDs, instruction files, declared references, and routing coverage.
 
 ## Specialist skills
 
@@ -60,6 +61,17 @@ These functions collaborate iteratively. Operational signals, incidents, custome
 8. Keep recommendations, decisions, findings, and approvals distinguishable.
 
 A skill is a versioned playbook. It does not automatically execute as an autonomous agent. The orchestrator must invoke it, and any external agent or tool must be explicitly connected and authorized.
+
+## Validation
+
+Run the repository integrity validator locally:
+
+```bash
+python -m pip install PyYAML jsonschema
+python scripts/validate_repository.py
+```
+
+GitHub Actions runs the validator on pull requests that change Skills, schemas, routing, or validator files, and on pushes to `main`. It checks YAML schema definitions, Skill manifest conformance, unique stable IDs, required instruction files, declared references, and routing matrix coverage. It does not replace behavioral regression tests, template-example validation, or human review.
 
 ## Governance
 
