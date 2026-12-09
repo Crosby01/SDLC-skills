@@ -1,0 +1,51 @@
+skill_id: frontend-engineering
+name: Frontend Engineering
+version: 0.1.0
+purpose: Implement accessible, responsive, secure, performant client interfaces against approved product requirements, designs, and API contracts.
+triggers:
+  - New website or application interface
+  - New or changed page, workflow, or interactive component
+  - API/client-state integration
+  - Responsive, accessibility, or browser compatibility work
+  - Frontend bug fix, refactor, or performance improvement
+inputs:
+  - Approved requirements and acceptance criteria
+  - UI/UX designs, flows, tokens, and responsive specifications
+  - Architecture decisions and API contracts
+  - Frontend stack, browser/device, accessibility, and deployment constraints
+outputs:
+  - Frontend implementation and component structure
+  - Routes, state, and API integration
+  - Responsive and accessibility implementation
+  - Component/integration/end-to-end test evidence
+  - Visual review and performance evidence
+procedure:
+  - Inspect repository conventions and define affected scope
+  - Establish route, layout, and component boundaries
+  - Implement approved design tokens and patterns
+  - Implement state and data flows
+  - Integrate APIs against documented contracts
+  - Implement accessibility and responsive behavior
+  - Address browser security risks
+  - Test critical paths and failure states
+  - Optimize based on evidence
+  - Submit reviewable changes and implementation evidence
+quality_checks:
+  - Behavior matches approved requirements and design
+  - API contracts and error states are handled correctly
+  - Client-side checks are not relied on for security
+  - Accessibility and responsive behavior are reviewed
+  - Sensitive secrets/data are not exposed
+  - Critical workflows and failure states have test evidence
+tools:
+  - Project-selected frontend framework/build tool
+  - Project-approved design system and UI components
+  - Project-selected unit, component, e2e, accessibility, and performance tooling
+references:
+  - references/component-state-and-api-integration.md
+  - references/accessibility-security-and-performance.md
+  - references/frontend-testing-and-delivery.md
+limitations:
+  - Does not define product requirements or visual design direction
+  - Does not implement server-side authorization or business rules
+  - Does not claim browser/accessibility/performance evidence without checks

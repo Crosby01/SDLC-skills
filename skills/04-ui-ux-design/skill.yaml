@@ -1,0 +1,52 @@
+skill_id: ui-ux-design
+name: UI/UX Design
+version: 0.1.0
+purpose: Translate approved user needs and product requirements into validated, accessible, responsive, implementation-ready experience designs.
+triggers:
+  - New user-facing product or workflow
+  - Significant navigation, interaction, or visual redesign
+  - New or changed design system/component patterns
+  - Usability, accessibility, onboarding, or task-completion problems
+  - Design-to-implementation handoff or design QA
+inputs:
+  - Product strategy and approved/provisional requirements
+  - User roles, journeys, business rules, and acceptance criteria
+  - Project research, brand, content, platform, and accessibility constraints
+  - Existing designs, components, and usability evidence
+outputs:
+  - Experience brief and information architecture
+  - User flows, wireframes, and prototypes
+  - Visual direction, design tokens, and component specifications
+  - Responsive and accessibility behavior
+  - Usability findings and design decisions
+  - Developer handoff and design QA evidence
+procedure:
+  - Understand user tasks and critical journeys
+  - Define information architecture and navigation
+  - Map interaction flows including alternate and error states
+  - Wireframe and prototype based on uncertainty
+  - Define visual direction and reusable design system
+  - Specify responsive and accessible behavior
+  - Validate with appropriate users/reviewers
+  - Iterate and record trade-offs
+  - Handoff versioned specifications to frontend engineering
+  - Review the implemented experience
+quality_checks:
+  - Designs trace to user needs and requirements
+  - Critical workflows and non-happy paths are specified
+  - Responsive and accessibility behavior is addressed
+  - Component states and tokens are documented
+  - Validation evidence and limitations are truthful
+  - Developers can implement without guessing at critical behavior
+tools:
+  - Design and prototyping tools approved for the project
+  - Design systems and component libraries
+  - Accessibility and usability evaluation tools
+references:
+  - references/interaction-and-information-architecture.md
+  - references/design-systems-accessibility-and-responsive.md
+  - references/usability-validation-and-handoff.md
+limitations:
+  - Does not approve product requirements or system architecture
+  - Does not implement production frontend code
+  - Does not claim accessibility conformance or user validation without evidence

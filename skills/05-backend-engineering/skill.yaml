@@ -1,0 +1,54 @@
+skill_id: backend-engineering
+name: Backend Engineering
+version: 0.1.0
+purpose: Implement secure, reliable, testable server-side business behavior, APIs, persistence, authorization, integrations, and operational foundations.
+triggers:
+  - New API or server-side feature
+  - Domain logic, persistence, or workflow implementation
+  - Authentication, authorization, or tenant-isolation work
+  - External API, webhook, job, or messaging integration
+  - Backend bug fix, refactoring, performance, or reliability work
+inputs:
+  - Approved requirements and acceptance criteria
+  - Architecture description, ADRs, and API contracts
+  - Data model, classification, and access rules
+  - Runtime/framework and repository conventions
+  - Security, performance, and operational constraints
+outputs:
+  - Backend implementation
+  - API contracts and documentation
+  - Persistence and migration changes
+  - Authorization policies and tests
+  - Unit/integration/contract test evidence
+  - Security and operational implementation notes
+procedure:
+  - Plan bounded changes and identify affected contracts/data
+  - Define API and domain behavior
+  - Implement persistence and migrations safely
+  - Enforce authentication and authorization server-side
+  - Implement APIs and integrations with safe failure semantics
+  - Add asynchronous processing only when justified
+  - Test normal, edge, failure, and security paths
+  - Review dependencies and data exposure
+  - Add tier-appropriate logs, metrics, health, and tracing
+  - Submit reviewable changes with evidence
+quality_checks:
+  - Implementation traces to requirements and architecture
+  - Authorization and data isolation are tested
+  - Input validation and error contracts are explicit
+  - Data integrity and migration safety are addressed
+  - External failure and duplicate processing are handled
+  - Tests and security evidence are recorded
+  - Secrets and sensitive data are protected
+tools:
+  - Project-selected language/framework/build tool
+  - Project-selected database and migration tool
+  - Test, API documentation, security, and observability tools
+references:
+  - references/api-and-domain-design.md
+  - references/data-security-and-integrations.md
+  - references/backend-testing-and-operations.md
+limitations:
+  - Does not approve system architecture or business policy changes
+  - Does not run destructive production operations without approval
+  - Does not claim tests/security/deployment evidence that is absent

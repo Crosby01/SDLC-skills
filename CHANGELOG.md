@@ -5,20 +5,22 @@ All notable changes to this repository are recorded here.
 ## Unreleased
 
 ### Added
-- Product Management skill for product strategy, outcomes, prioritization, roadmapping, discovery, and lifecycle.
-- System Architecture skill for architecture drivers, design views, quality attributes, technical decisions, and architecture governance.
-- Product strategy, roadmap, feature brief, architecture description, and ADR templates.
-- Architecture decision schema and phase 2 manual regression cases.
+- UI/UX Design skill for experience discovery, user flows, information architecture, interaction/visual design, design systems, accessibility, usability validation, and design handoff.
+- Backend Engineering skill for server-side implementation, APIs, domain behavior, persistence, authorization, integrations, testing, security, and operations.
+- Frontend Engineering skill for accessible client interfaces, state/data flows, API integration, browser security, performance, and interface testing.
+- Design brief, design-system specification, backend service design, API contract, and frontend implementation brief templates.
+- Phase 3 manual regression cases for design, backend, and frontend engineering.
 
 ### Clarified
-- Business Analysis structures needs and requirements and supports prioritization analysis; Product Management owns final product strategy, outcome selection, roadmap sequencing, and product-level trade-offs.
-- Project Intelligence researches and recommends; System Architecture owns approved technical design decisions and ADRs.
+- UI/UX Design produces approved design intent and handoff artifacts; frontend engineering implements them and reports feasibility gaps.
+- Backend owns server-side contracts and enforcement; frontend must not be treated as a trusted security boundary.
+- UI/UX, frontend, backend, and architecture collaborate iteratively rather than assuming a strictly sequential handoff.
 
 ## 0.1.0 — 2026-12-09
 
 ### Added
 - Master orchestrator operating specification.
 - Reusable engineering standards and quality gate policy.
-- Initial project, gate, skill, and agent-task schemas.
-- Project initialization, research report, and agent handoff templates.
-- Initial Business Analysis and Project Intelligence skills.
+- Initial project, gate, skill, agent-task, and ADR schemas.
+- Project initialization, research, agent handoff, and decision templates.
+- Initial Business Analysis, Project Intelligence, Product Management, and System Architecture skills.
