@@ -1,0 +1,35 @@
+id: ADR-001
+title: Use PostgreSQL for transactional persistence
+status: PROPOSED
+date: "2026-12-09"
+decision_owner: Product owner
+approver: Engineering lead
+related_requirements:
+  - REQ-DATA-001
+related_adrs: []
+context: The service requires relational integrity and transactional consistency.
+decision: Adopt PostgreSQL, subject to approval and operational review.
+options:
+  - name: PostgreSQL
+    benefits:
+      - Mature relational database with strong transactional support.
+    risks:
+      - Requires managed database operations and backups.
+    rationale: Best fit for relational data and transaction requirements.
+  - name: Document database
+    benefits:
+      - Flexible document structure.
+    risks:
+      - Relational constraints would require additional application logic.
+    rationale: Not selected for this workload.
+consequences:
+  positive:
+    - Referential integrity can be enforced in the database.
+  negative:
+    - Schema migrations must be managed.
+  mitigations:
+    - Use reviewed, versioned migrations and tested backups.
+validation_evidence:
+  - docs/research/database-evaluation.md
+revisit_conditions:
+  - Material changes to data model or scaling requirements.

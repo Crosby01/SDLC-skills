@@ -1,0 +1,32 @@
+project_id: sample-commerce
+gate_id: pre-release-readiness
+gate_version: 1
+commit_sha: 3f73e156cfacbce0c2ac184dac50d9e815ebe811
+artifact_version: 0.4.0-rc1
+result: BLOCKED
+executed_at: "2026-12-09T12:00:00Z"
+environment: staging
+executed_by: CI
+checks:
+  - check_id: automated-tests
+    required: true
+    status: PASS
+    method: command
+    command: ./mvnw test
+    exit_code: 0
+    expected: All tests pass.
+    actual: All tests passed.
+    evidence:
+      - artifacts/test-report.xml
+  - check_id: security-review
+    required: true
+    status: BLOCKED
+    method: human_review
+    expected: Approved security review.
+    actual: Review not yet completed.
+    evidence: []
+blockers:
+  - Security review is pending.
+defects: []
+remediation_owner: Security reviewer
+reviewer: QA lead

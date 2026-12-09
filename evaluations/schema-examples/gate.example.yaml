@@ -1,0 +1,28 @@
+gate_id: pre-release-readiness
+gate_version: 1
+name: Pre-release readiness
+stage: release
+tiers: [standard, full]
+scope: Verify required release evidence for the candidate commit.
+preconditions:
+  - Candidate build is available.
+checks:
+  - id: automated-tests
+    description: Run the project test suite.
+    required: true
+    method: command
+    command: ./mvnw test
+    pass_condition: All required tests pass.
+    timeout_seconds: 600
+  - id: security-review
+    required: true
+    method: human_review
+    evidence: evidence/security/review.md
+    pass_condition: No unresolved release-blocking security findings.
+result:
+  allowed_values: [PASS, REWORK, BLOCKED]
+  evidence_required: true
+owner: Engineering
+reviewer: QA
+approval_required: true
+waiver_policy: Only the product owner may approve a documented, time-bounded waiver.
