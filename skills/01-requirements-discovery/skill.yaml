@@ -1,0 +1,48 @@
+skill_id: business-analysis
+name: Business Analysis and Requirements Discovery
+version: 0.1.0
+purpose: Discover the business problem, user needs, workflows, constraints, and testable requirements before implementation.
+triggers:
+  - New project or product intake
+  - Unclear, incomplete, or conflicting requirements
+  - Significant scope or business change
+  - New user feedback or workflow requiring analysis
+inputs:
+  - Product idea or project brief
+  - Known stakeholders, user roles, and context
+  - Business goals and constraints
+  - Existing workflows, systems, and policies where available
+outputs:
+  - Problem and product brief
+  - Stakeholder and user-role map
+  - Workflows, journeys, and business rules
+  - Functional and relevant non-functional requirements
+  - MVP scope, priorities, assumptions, risks, and dependencies
+  - Acceptance criteria and traceability
+procedure:
+  - Frame the problem and desired outcome
+  - Identify stakeholders and user roles
+  - Elicit journeys, workflows, and business rules
+  - Define requirement categories and stable IDs
+  - Prioritize scope and define MVP
+  - Write observable acceptance criteria
+  - Validate with the owner and baseline the requirements
+  - Maintain traceability and change impact
+quality_checks:
+  - Problem and outcomes are explicit
+  - Requirements are clear, necessary, feasible, and testable
+  - Assumptions and open questions are visible
+  - MVP scope and exclusions are agreed
+  - Acceptance criteria are observable
+  - Approval status is truthful and recorded
+tools:
+  - Product workspace
+  - Requirements and discovery templates
+  - Diagramming and documentation tools when useful
+references:
+  - references/elicitation-and-modeling.md
+  - references/requirements-quality-checklist.md
+limitations:
+  - Does not perform technical architecture or choose implementation tools
+  - Does not treat unvalidated personas or assumptions as facts
+  - Does not fabricate stakeholder validation or approval

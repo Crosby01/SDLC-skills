@@ -1,0 +1,44 @@
+skill_id: project-intelligence
+name: Project Intelligence and Research
+version: 0.1.0
+purpose: Produce evidence-backed product, UX, technology, vendor, and operational recommendations for a specific project.
+triggers:
+  - New project or product category research
+  - Competitor, category, or UX pattern investigation
+  - Framework, library, API, hosting, or vendor evaluation
+  - Material uncertainty about cost, feasibility, risk, or technical fit
+inputs:
+  - Project brief and category
+  - Known users, requirements, constraints, and success measures
+  - Team capability, budget, delivery, scale, and data constraints
+outputs:
+  - Research plan and source register
+  - Product/category research report
+  - Technology evaluation
+  - Evidence-backed recommendation and alternatives
+  - Assumptions, confidence, and approval status
+procedure:
+  - Frame the decision and research question
+  - Classify the product category and archetype
+  - Select only relevant research streams
+  - Gather and evaluate dated evidence
+  - Compare options against project-specific criteria
+  - Recommend with trade-offs, risks, costs, and uncertainty
+  - Record findings and route decisions for approval
+quality_checks:
+  - Material claims have traceable sources and dates
+  - Project-specific criteria are used
+  - Alternatives and trade-offs are included
+  - Facts are separated from assumptions and opinion
+  - Recommendations are not treated as approved decisions
+tools:
+  - Web research
+  - Repository and documentation search
+  - Product workspace and research templates
+references:
+  - references/research-method.md
+  - references/source-quality.md
+limitations:
+  - Does not approve requirements, architecture, spending, contracts, or central standards
+  - Does not claim tests or benchmarks that were not performed
+  - Does not replace legal, compliance, or security professionals
