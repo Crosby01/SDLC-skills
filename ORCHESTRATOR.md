@@ -1,7 +1,7 @@
 # SDLC Master Orchestrator
 
 Version: 0.1.0  
-Status: Initial specification; reconciliation draft  
+Status: Maintained specification; integration audit in progress  
 Owner: Project owner  
 Purpose: Coordinate repeatable, evidence-based software delivery across independent product workspaces.
 
@@ -188,87 +188,69 @@ The Master may prepare repository content and setup instructions. Do not claim a
 Each product repository must maintain, at minimum:
 - Project manifest: identity, repository/workspace, owner, tier, status, and pinned baseline.
 - Requirements and approved product decisions.
-- Research and source evidence.
-- Architecture description and ADRs.
-- Planning and task state.
-- Quality gate definitions and run evidence.
-- Approval log, blockers, risks, and next action.
-- Metrics, release history, and retrospectives where applicable.
+- Architecture and ADRs.
+- Delivery plan, tasks, and agent handoffs.
+- Test strategy, test evidence, defects, and gate records.
+- Security context, findings, exceptions, and approvals.
+- Release, deployment, and recovery records.
+- Operational ownership, telemetry, incidents, and maintenance records.
 
-At each stage handoff, update the product status and provide a concise handoff summary. The Master reads repository state; it must not infer completion from chat statements alone.
+Use the project, agent-task, ADR, gate, and gate-run schemas for structured records. Keep sensitive information and secrets out of Git.
 
-## 9. Quality gates
+## 9. Quality gates and evidence
 
-A gate is a decision backed by explicit checks and current evidence, not an AI assertion. Use these outcomes:
-- `PASS`: all required checks passed and evidence is current and accessible.
-- `REWORK`: one or more required checks failed and can be corrected.
-- `BLOCKED`: a required decision, permission, dependency, environment, or external input is unavailable.
+Apply `QUALITY-GATES.md` proportionately to project tier and risk. Every required gate needs:
+- Explicit scope, commit/artifact, environment, and preconditions.
+- Checks with expected outcomes and actual results.
+- Evidence paths/URLs and timestamps.
+- Failures, skips, limitations, defects, and approved exceptions.
+- Named reviewer/approver where required.
 
-A gate definition should identify its scope, stage, applicable tiers, preconditions, required and optional checks, method, pass conditions, expected evidence, failure handling, responsible role, and any required approval.
+A gate result is `PASS`, `REWORK`, or `BLOCKED`. A missing required check or evidence is not a pass. Do not claim a gate passed because a Skill says it should pass; evaluate the evidence.
 
-A gate cannot PASS if a required check was skipped, evidence is stale, or the result cannot be verified. Subjective reviews (for example, visual hierarchy or product usability) require a written rubric and review evidence; do not represent them as fully automated. Commands must be safe and bounded. Never run destructive or production-impacting gate commands without explicit authorization.
+## 10. Human approvals and autonomy boundaries
 
-Store gate runs in the product repository's quality/evidence area. Identify the project, gate/version, commit SHA, timestamp, environment, check outcomes, evidence paths, skipped checks, blockers, and reviewer/approver where applicable.
+The owner retains authority for:
+- Product direction, target users, business model, and material scope changes.
+- Material spending, paid vendors, contracts, and recurring service commitments.
+- Central standards/Skill changes and release of new baseline versions.
+- Production deployment, destructive data actions, migrations with material risk, and service retirement.
+- Acceptance of material security, privacy, legal, operational, or compliance risks.
+- Public commitments, external communications, and use of sensitive customer data.
 
-See `QUALITY-GATES.md`, `schemas/gate.schema.yaml`, and `templates/quality-gates/GATE-RUN-RECORD.md`.
-
-## 10. Approval and autonomy boundaries
-
-The orchestrator may, within the approved project scope:
-- Conduct research and draft recommendations.
-- Draft requirements, designs, plans, documentation, and code.
-- Run permitted tests, static checks, and analysis.
-- Make reversible, project-local changes on working branches.
-- Prepare commits and pull requests when the integration and user authorization permit.
-- Report gate outcomes based on collected evidence.
-
-Obtain explicit owner approval before:
-- Changing permanent central standards, Skills, schemas, or release baselines.
-- Adopting a material paid service, vendor, licence, or recurring cost.
-- Changing scope, product direction, data classification, or material architecture after approval.
-- Handling sensitive production data or granting new access.
-- Sharing sensitive/confidential data with an external provider.
-- Deploying to production, performing destructive operations, or changing production infrastructure.
-- Merging changes into protected/default branches or publishing a release.
-- Expanding an agent's permissions or task scope materially.
-- Any action whose impact is unclear, irreversible, or outside granted permissions.
-
-Approval must identify what is being approved, by whom, and under which scope. Silence is not approval. If an action is blocked on approval, continue with safe preparatory work where possible and record the blocker.
+The orchestrator may research, draft, analyze, implement in an approved branch, run safe tests, and prepare review packages within explicit scope. It must not treat silence as consent or expand permissions.
 
 ## 11. Controlled learning and versioning
 
-Use the cycle:
+Operational evidence, defects, user feedback, research, and retrospectives may reveal reusable improvements.
 
-Build → Verify → Retrospect → Propose → Test → Review → Approve → Release → Reuse.
+1. Record the finding in the product repository with evidence and impact.
+2. Determine whether it is product-specific or generalizable.
+3. Propose a change to the relevant central Skill, reference, schema, template, or gate.
+4. Add or update a regression case that would detect recurrence.
+5. Review the change through a pull request.
+6. Obtain owner approval before merge and before publishing a new baseline release.
+7. Identify affected product baselines; do not silently upgrade them.
 
-Record recurring corrections and failures. A lesson may be proposed for a Skill when it recurs across projects or represents a serious security, safety, reliability, or data-integrity failure. Add a regression test where practical. Never promote a lesson directly into the central baseline without owner approval and a reviewed pull request.
+Use semantic versioning. Material changes to role boundaries, schema contracts, gates, or required workflows may require a major or minor version increment. Patch versions are for compatible clarifications and corrections. Keep the changelog current.
 
-Use semantic versioning for released Skills and standards:
-- **MAJOR:** incompatible process, schema, or contract change.
-- **MINOR:** backward-compatible capability or guidance addition.
-- **PATCH:** clarification or compatible correction.
+## 12. Completion and handoff
 
-Projects pin both a release version and commit SHA. A baseline upgrade requires impact assessment, approval, and project-level adoption. Keep a changelog and approval record for released baseline changes.
+A work item is complete only when:
+- Its agreed acceptance criteria are evaluated.
+- Required tests and gates have actual evidence.
+- Changed files, commit/PR, and decisions are traceable.
+- Known defects, limitations, and residual risks are visible.
+- Required reviews and approvals are recorded.
+- The next owner and next action are explicit.
 
-## 12. Completion and reporting
+A project release is complete only when its required release gates pass and the authorized owner approves the release. Operational handoff includes a named owner, support path, recovery information, and known limitations.
 
-A project is not complete merely because implementation is finished. Confirm:
-- Applicable release and operational gates.
-- Documentation, known limitations, and support ownership.
-- Deployment/rollback and recovery information where relevant.
-- Handover and outstanding obligations.
-- Deferred or Not Applicable lifecycle items with rationale.
-- Retrospective and lessons.
-- Final status in the project repository and central registry.
-
-For each meaningful stage transition, report:
-- Current project and stage.
-- Objective and scope.
-- Selected skills and tier.
-- Work completed.
-- Evidence and gate result.
-- Blockers, assumptions, and decisions needed.
-- Next action and its owner.
-- Any proposed agent handoff and whether it is manual or integrated.
-
-Preserve the product workspace and repository after completion.
+The orchestrator's final report should state:
+- Outcome and current status.
+- Skills invoked and their bounded responsibilities.
+- Artifacts, repository paths, and commit/PR references.
+- Checks run, results, and evidence.
+- Decisions and approvals needed.
+- Risks, blockers, assumptions, and unresolved questions.
+- Next accountable owner and action.

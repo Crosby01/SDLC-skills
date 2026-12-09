@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Validate the central SDLC Skills repository's manifest and reference integrity."""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import yaml
+from jsonschema import Draft202012Validator
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SCHEMAS = ROOT / "schemas"
+SKILLS = ROOT / "skills"
+MATRIX = ROOT / "orchestrator" / "skill-routing" / "SKILL-ROUTING-MATRIX.md"
+
+
+def load_yaml(path: Path):
+    with path.open("r", encoding="utf-8") as stream:
+        return yaml.safe_load(stream)
+
+
+def main() -> int:
+    errors: list[str] = []
+    schema_files = sorted(SCHEMAS.glob("*.yaml"))
+    parsed_schemas: dict[str, dict] = {}
+
+    if not schema_files:
+        errors.append("No YAML schemas found under schemas/.")
+
+    for path in schema_files:
+        try:
+            schema = load_yaml(path)
+            if not isinstance(schema, dict):
+                raise ValueError("schema document must be a YAML mapping")
+            Draft202012Validator.check_schema(schema)
+            parsed_schemas[path.name] = schema
+        except Exception as exc:  # report all repository defects in one run
+            errors.append(f"{path.relative_to(ROOT)}: invalid schema: {exc}")
+
+    skill_schema = parsed_schemas.get("skill.schema.yaml")
+    if skill_schema is None:
+        errors.append("schemas/skill.schema.yaml could not be loaded.")
+        skill_validator = None
+    else:
+        skill_validator = Draft202012Validator(skill_schema)
+
+    skill_dirs = sorted(path for path in SKILLS.iterdir() if path.is_dir())
+    if not skill_dirs:
+        errors.append("No Skill directories found under skills/.")
+
+    seen_ids: dict[str, Path] = {}
+    checked = 0
+
+    for directory in skill_dirs:
+        manifest_path = directory / "skill.yaml"
+        instruction_path = directory / "SKILL.md"
+
+        if not manifest_path.is_file():
+            errors.append(f"{directory.relative_to(ROOT)} is missing skill.yaml.")
+            continue
+        if not instruction_path.is_file():
+            errors.append(f"{directory.relative_to(ROOT)} is missing SKILL.md.")
+
+        try:
+            manifest = load_yaml(manifest_path)
+        except Exception as exc:
+            errors.append(f"{manifest_path.relative_to(ROOT)}: invalid YAML: {exc}")
+            continue
+
+        if not isinstance(manifest, dict):
+            errors.append(f"{manifest_path.relative_to(ROOT)} must contain a YAML mapping.")
+            continue
+
+        checked += 1
+        if skill_validator is not None:
+            for issue in sorted(skill_validator.iter_errors(manifest), key=lambda item: list(item.path)):
+                location = ".".join(str(part) for part in issue.path) or "<root>"
+                errors.append(
+                    f"{manifest_path.relative_to(ROOT)} [{location}]: {issue.message}"
+                )
+
+        skill_id = manifest.get("skill_id")
+        if isinstance(skill_id, str) and skill_id.strip():
+            if skill_id in seen_ids:
+                errors.append(
+                    f"Duplicate skill_id '{skill_id}' in "
+                    f"{seen_ids[skill_id].relative_to(ROOT)} and {manifest_path.relative_to(ROOT)}."
+                )
+            else:
+                seen_ids[skill_id] = manifest_path
+
+        references = manifest.get("references", [])
+        if not isinstance(references, list):
+            errors.append(f"{manifest_path.relative_to(ROOT)}: references must be a list.")
+            continue
+
+        for reference in references:
+            if not isinstance(reference, str) or not reference.strip():
+                errors.append(f"{manifest_path.relative_to(ROOT)}: reference entries must be non-empty strings.")
+                continue
+            target = (directory / reference).resolve()
+            if not target.is_relative_to(directory.resolve()):
+                errors.append(f"{manifest_path.relative_to(ROOT)}: reference escapes its Skill directory: {reference}")
+            elif not target.is_file():
+                errors.append(f"{manifest_path.relative_to(ROOT)}: missing reference file: {reference}")
+
+    if MATRIX.is_file():
+        matrix_text = MATRIX.read_text(encoding="utf-8")
+        for skill_id in seen_ids:
+            if skill_id not in matrix_text:
+                errors.append(f"Skill ID '{skill_id}' is missing from the Skill Routing Matrix.")
+    else:
+        errors.append("Skill Routing Matrix is missing.")
+
+    print(f"Validated {checked} Skill manifests and {len(schema_files)} YAML schemas.")
+    print(f"Found {len(seen_ids)} unique stable Skill IDs.")
+    if errors:
+        print(f"FAILED: {len(errors)} issue(s) found:")
+        for error in errors:
+            print(f" - {error}")
+        return 1
+
+    print("PASS: schemas, Skill manifests, instruction files, references, and routing entries are consistent.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

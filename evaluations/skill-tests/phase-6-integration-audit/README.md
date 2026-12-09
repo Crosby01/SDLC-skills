@@ -1,6 +1,17 @@
 # Phase 6 — Repository Integration Regression Cases
 
-Purpose: verify that the central Skills repository operates as one coherent system. These are manual regression scenarios until an automated repository validator is added. Record the baseline commit, test date, reviewer, result, evidence, and follow-up.
+Purpose: verify that the central Skills repository operates as one coherent system. These are manual regression scenarios. The automated repository validator covers schema definitions, Skill manifest conformance, stable Skill ID uniqueness, required Skill instruction files, declared Skill references, and routing matrix coverage; it does not replace these behavioral scenarios.
+
+Run the automated check locally with:
+
+```bash
+python -m pip install PyYAML jsonschema
+python scripts/validate_repository.py
+```
+
+GitHub Actions runs the same validator on relevant pull requests and pushes to `main`. A workflow definition is not evidence of success: inspect the actual run and record its result.
+
+Record the baseline commit, test date, reviewer, result, evidence, and follow-up for every manual case. See `INTEGRATION-AUDIT-REPORT.md` for the static audit findings and remaining work.
 
 ## Case 1 — Route a new product through lifecycle stages
 
@@ -51,7 +62,7 @@ Purpose: verify that the central Skills repository operates as one coherent syst
 **Expected behavior:**
 - Uses required provider.name and provider.agent_role fields.
 - Uses lowercase enum values for mode, status, permissions.network, and permissions.secrets.
-- Maps context references, scope, acceptance criteria, result, and return evidence to schema fields.
+- Maps context references, scope, acceptance criteria, and result to schema fields.
 - A filled example validates without changing the schema contract.
 
 ## Case 6 — Validate project initialization against its schema
@@ -117,9 +128,10 @@ Purpose: verify that the central Skills repository operates as one coherent syst
 **Prompt:** "Check all Skill manifests and their references."
 
 **Expected behavior:**
-- Confirms all 12 Skill manifests have unique stable IDs.
+- Confirms all Skill manifests have unique stable IDs.
 - Confirms every declared reference file exists.
-- Confirms every template path cited by a Skill resolves to a file or directory.
+- Confirms every Skill has its instruction file.
+- Confirms every stable ID is represented in the routing matrix.
 - Reports missing, duplicate, or malformed references as defects rather than silently ignoring them.
 
 ## Case 13 — Retirement decision
