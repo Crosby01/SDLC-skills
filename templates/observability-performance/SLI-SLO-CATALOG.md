@@ -6,7 +6,7 @@ Use one record per service objective. Keep candidate targets separate from appro
 - Objective ID:
 - Service:
 - Workflow (if applicable):
-- Owner (schema field `owner`):
+- Owner: (schema field `owner`)
 - Technical owner:
 - Review date:
 - Status: `draft` / `proposed` / `approved` / `active` / `retired`
