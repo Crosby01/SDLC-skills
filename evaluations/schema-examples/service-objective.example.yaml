@@ -1,0 +1,23 @@
+objective_id: checkout-availability
+service: checkout-api
+workflow: Complete checkout request
+sli:
+  name: successful-checkout-ratio
+  definition: Successful eligible checkout requests divided by all eligible checkout requests.
+  good_event: Checkout request completes successfully.
+  total_event_population: All eligible checkout requests.
+  unit: ratio
+  direction: higher_is_better
+target:
+  value: 0.995
+  description: Candidate monthly success ratio objective.
+  target_type: proposed
+evaluation_window: 30 days
+measurement_source: OpenTelemetry metrics and checkout outcome events
+exclusions:
+  - Requests rejected before reaching the service due to client-side validation.
+owner: Checkout service owner
+status: proposed
+review_date: "2027-01-09"
+limitations:
+  - Target is proposed and has not been approved.

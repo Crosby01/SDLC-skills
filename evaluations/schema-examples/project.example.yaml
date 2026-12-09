@@ -1,0 +1,30 @@
+id: sample-commerce
+name: Sample Commerce
+repository: example-org/sample-commerce
+workspace: chatgpt-project/sample-commerce
+owner: Alex Smith
+tier: standard
+status: active
+current_stage: implementation
+engineering_baseline:
+  version: 0.1.0
+  commit: 3f73e156cfacbce0c2ac184dac50d9e815ebe811
+stage_dispositions:
+  - stage: security-engineering
+    disposition: REQUIRED
+    rationale: Authenticated user data is processed.
+quality:
+  latest_gate: pre-release
+  result: BLOCKED
+  evidence:
+    - evidence/quality/pre-release-run.md
+  evaluated_commit: 3f73e156cfacbce0c2ac184dac50d9e815ebe811
+  evaluated_at: "2026-12-09T12:00:00Z"
+blockers:
+  - Production threat-model review is pending.
+risks:
+  - Payment provider integration is not yet verified.
+approvals: []
+next_action: Complete security review.
+created_at: "2026-12-09"
+updated_at: "2026-12-09"

@@ -1,0 +1,27 @@
+finding_id: SEC-2026-001
+title: Missing authorization check on resource access
+source: Manual security review
+reported_at: "2026-12-09T10:30:00Z"
+affected_component: image-api
+affected_version: 0.4.0
+affected_commit: 3f73e156cfacbce0c2ac184dac50d9e815ebe811
+environment: staging
+severity: high
+priority: high
+status: NEW
+description: Resource ownership must be checked before returning private content.
+affected_assets:
+  - User-uploaded image metadata and content
+exploitability: Authenticated user may attempt to access another user's resource.
+impact: Potential unauthorized disclosure of private content.
+evidence:
+  - evidence/security/resource-access-review.md
+remediation: Enforce ownership authorization in the service layer and add regression tests.
+compensating_controls: []
+owner: Backend engineering
+due_date: "2026-12-16"
+verification:
+  result: NOT_RUN
+risk_acceptance:
+  rationale: ""
+  scope: ""

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the central SDLC Skills repository's manifest and reference integrity."""
+"""Validate SDLC repository structure, Skill manifests, and schema example records."""
 
 from __future__ import annotations
 
@@ -7,13 +7,18 @@ import sys
 from pathlib import Path
 
 import yaml
-from jsonschema import Draft202012Validator
-
+from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMAS = ROOT / "schemas"
 SKILLS = ROOT / "skills"
 MATRIX = ROOT / "orchestrator" / "skill-routing" / "SKILL-ROUTING-MATRIX.md"
+EXAMPLES = ROOT / "evaluations" / "schema-examples"
+REQUIRED_EXAMPLES = {
+    "project.example.yaml", "gate.example.yaml", "agent-task.example.yaml",
+    "adr.example.yaml", "gate-run.example.yaml",
+    "security-finding.example.yaml", "service-objective.example.yaml",
+}
 
 
 def load_yaml(path: Path):
@@ -25,7 +30,6 @@ def main() -> int:
     errors: list[str] = []
     schema_files = sorted(SCHEMAS.glob("*.yaml"))
     parsed_schemas: dict[str, dict] = {}
-
     if not schema_files:
         errors.append("No YAML schemas found under schemas/.")
 
@@ -36,15 +40,14 @@ def main() -> int:
                 raise ValueError("schema document must be a YAML mapping")
             Draft202012Validator.check_schema(schema)
             parsed_schemas[path.name] = schema
-        except Exception as exc:  # report all repository defects in one run
+        except Exception as exc:
             errors.append(f"{path.relative_to(ROOT)}: invalid schema: {exc}")
 
+    format_checker = FormatChecker()
     skill_schema = parsed_schemas.get("skill.schema.yaml")
-    if skill_schema is None:
+    skill_validator = Draft202012Validator(skill_schema, format_checker=format_checker) if skill_schema else None
+    if skill_validator is None:
         errors.append("schemas/skill.schema.yaml could not be loaded.")
-        skill_validator = None
-    else:
-        skill_validator = Draft202012Validator(skill_schema)
 
     skill_dirs = sorted(path for path in SKILLS.iterdir() if path.is_dir())
     if not skill_dirs:
@@ -52,50 +55,37 @@ def main() -> int:
 
     seen_ids: dict[str, Path] = {}
     checked = 0
-
     for directory in skill_dirs:
         manifest_path = directory / "skill.yaml"
         instruction_path = directory / "SKILL.md"
-
         if not manifest_path.is_file():
             errors.append(f"{directory.relative_to(ROOT)} is missing skill.yaml.")
             continue
         if not instruction_path.is_file():
             errors.append(f"{directory.relative_to(ROOT)} is missing SKILL.md.")
-
         try:
             manifest = load_yaml(manifest_path)
         except Exception as exc:
             errors.append(f"{manifest_path.relative_to(ROOT)}: invalid YAML: {exc}")
             continue
-
         if not isinstance(manifest, dict):
             errors.append(f"{manifest_path.relative_to(ROOT)} must contain a YAML mapping.")
             continue
-
         checked += 1
-        if skill_validator is not None:
-            for issue in sorted(skill_validator.iter_errors(manifest), key=lambda item: list(item.path)):
+        if skill_validator:
+            for issue in skill_validator.iter_errors(manifest):
                 location = ".".join(str(part) for part in issue.path) or "<root>"
-                errors.append(
-                    f"{manifest_path.relative_to(ROOT)} [{location}]: {issue.message}"
-                )
-
+                errors.append(f"{manifest_path.relative_to(ROOT)} [{location}]: {issue.message}")
         skill_id = manifest.get("skill_id")
         if isinstance(skill_id, str) and skill_id.strip():
             if skill_id in seen_ids:
-                errors.append(
-                    f"Duplicate skill_id '{skill_id}' in "
-                    f"{seen_ids[skill_id].relative_to(ROOT)} and {manifest_path.relative_to(ROOT)}."
-                )
+                errors.append(f"Duplicate skill_id '{skill_id}' in {seen_ids[skill_id].relative_to(ROOT)} and {manifest_path.relative_to(ROOT)}.")
             else:
                 seen_ids[skill_id] = manifest_path
-
         references = manifest.get("references", [])
         if not isinstance(references, list):
             errors.append(f"{manifest_path.relative_to(ROOT)}: references must be a list.")
             continue
-
         for reference in references:
             if not isinstance(reference, str) or not reference.strip():
                 errors.append(f"{manifest_path.relative_to(ROOT)}: reference entries must be non-empty strings.")
@@ -114,15 +104,37 @@ def main() -> int:
     else:
         errors.append("Skill Routing Matrix is missing.")
 
-    print(f"Validated {checked} Skill manifests and {len(schema_files)} YAML schemas.")
+    found_examples = {p.name for p in EXAMPLES.glob("*.example.yaml")} if EXAMPLES.is_dir() else set()
+    for missing in sorted(REQUIRED_EXAMPLES - found_examples):
+        errors.append(f"Required schema example is missing: evaluations/schema-examples/{missing}")
+    for unexpected in sorted(found_examples - REQUIRED_EXAMPLES):
+        errors.append(f"Example has no registered schema contract: evaluations/schema-examples/{unexpected}")
+
+    validated_examples = 0
+    for example_path in sorted(EXAMPLES.glob("*.example.yaml")) if EXAMPLES.is_dir() else []:
+        schema_name = example_path.name.replace(".example.yaml", ".schema.yaml")
+        schema = parsed_schemas.get(schema_name)
+        if schema is None:
+            errors.append(f"{example_path.relative_to(ROOT)}: matching schema {schema_name} was not loaded.")
+            continue
+        try:
+            instance = load_yaml(example_path)
+            validator = Draft202012Validator(schema, format_checker=format_checker)
+            for issue in validator.iter_errors(instance):
+                location = ".".join(str(part) for part in issue.path) or "<root>"
+                errors.append(f"{example_path.relative_to(ROOT)} [{location}]: {issue.message}")
+            validated_examples += 1
+        except Exception as exc:
+            errors.append(f"{example_path.relative_to(ROOT)}: invalid YAML or validation error: {exc}")
+
+    print(f"Validated {checked} Skill manifests, {len(schema_files)} YAML schemas, and {validated_examples} schema examples.")
     print(f"Found {len(seen_ids)} unique stable Skill IDs.")
     if errors:
         print(f"FAILED: {len(errors)} issue(s) found:")
         for error in errors:
             print(f" - {error}")
         return 1
-
-    print("PASS: schemas, Skill manifests, instruction files, references, and routing entries are consistent.")
+    print("PASS: schemas, Skill manifests, instruction files, references, routing entries, and schema examples are consistent.")
     return 0
 
 

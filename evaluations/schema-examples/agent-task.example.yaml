@@ -1,0 +1,37 @@
+task_id: sample-commerce-api-review
+provider:
+  name: claude-code
+  model: example-model-version
+  agent_role: backend-reviewer
+mode: manual
+repository: example-org/sample-commerce
+base_branch: main
+working_branch: review/api-contract
+objective: Review the API contract for consistency with approved requirements.
+context_refs:
+  - docs/requirements/API-REQ-001.md
+scope:
+  allowed_paths:
+    - docs/api/**
+  excluded_paths:
+    - src/**
+  allowed_actions:
+    - inspect
+    - propose_changes
+  prohibited_actions:
+    - merge
+    - deploy
+acceptance_criteria:
+  - Findings map to a requirement or documented standard.
+  - No files outside the allowed scope are changed.
+constraints:
+  - Do not expose credentials or customer data.
+permissions:
+  network: approved_only
+  secrets: none
+  merge: false
+  production: false
+status: proposed
+return_requirements:
+  - Findings with file and section references.
+  - Limitations and open questions.
