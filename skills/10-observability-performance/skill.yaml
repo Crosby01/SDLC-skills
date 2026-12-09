@@ -1,0 +1,55 @@
+skill_id: observability-performance
+name: Observability and Performance Engineering
+version: 0.1.0
+purpose: Make software behavior measurable and diagnosable through fit-for-purpose telemetry, service objectives, alerting, performance analysis, capacity insight, and reliability improvement.
+triggers:
+  - Operational readiness for an operated service
+  - Missing or ineffective logs, metrics, traces, health checks, or alerts
+  - SLI/SLO definition or service health review
+  - Latency, throughput, saturation, capacity, or reliability concerns
+  - Performance baseline, profiling, or optimization work
+  - Incident diagnosis or post-release operational review
+inputs:
+  - Project tier, critical user journeys, and operating model
+  - Architecture, dependencies, deployment topology, and runtime
+  - Approved service expectations and recovery requirements
+  - Data classification, retention, privacy, and security constraints
+  - Workload assumptions, current telemetry, incidents, and support ownership
+outputs:
+  - Observability and instrumentation plan
+  - Telemetry conventions and data-handling controls
+  - SLI/SLO catalog and alert definitions where appropriate
+  - Dashboards, health checks, and runbook guidance
+  - Performance/capacity baselines and profiling evidence
+  - Reliability/performance recommendations and verified outcomes
+procedure:
+  - Identify the operational questions that need answering
+  - Define measurable service indicators and obtain objective approval
+  - Design logs, metrics, traces, context propagation, and health signals
+  - Evaluate instrumentation, collection, storage, and alerting tools
+  - Define actionable alerts, ownership, and diagnostic guidance
+  - Establish representative performance and capacity baselines
+  - Analyze measured bottlenecks and relevant failure modes
+  - Coordinate and verify improvements under comparable conditions
+  - Review operational blind spots and feed recurring issues into maintenance
+quality_checks:
+  - Telemetry maps to operational questions and critical user journeys
+  - SLI definitions and measurement sources are explicit
+  - Targets are approved rather than assumed
+  - Sensitive data, cardinality, retention, access, and cost are controlled
+  - Alerts are actionable and owned
+  - Performance evidence records workload, environment, version, and limitations
+  - Improvements are measured comparably before and after
+tools:
+  - OpenTelemetry or ecosystem-native instrumentation where appropriate
+  - Project-selected metrics, log, trace, and alert platforms
+  - Dashboards, profilers, synthetic monitoring, and load tools as justified
+references:
+  - references/telemetry-design-and-data-handling.md
+  - references/sli-slo-alerting-and-operations.md
+  - references/performance-analysis-and-capacity.md
+limitations:
+  - Does not invent customer promises or approve contractual SLOs
+  - Does not replace QA ownership of test planning/execution
+  - Does not authorize intrusive or production load testing
+  - Does not approve paid services or recurring telemetry spend

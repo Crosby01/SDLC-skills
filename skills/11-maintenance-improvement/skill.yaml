@@ -1,0 +1,60 @@
+skill_id: maintenance-improvement
+name: Maintenance and Continuous Improvement
+version: 0.1.0
+purpose: Sustain software after delivery through lifecycle ownership, dependency/platform health, technical debt management, incident learning, upgrades, and controlled improvement.
+triggers:
+  - Product/service enters operation or maintenance
+  - Routine technical health or lifecycle review
+  - Dependency/runtime/platform approaching end of support
+  - Security patch, compatibility, or upgrade requirement
+  - Recurring incident, escaped defect, or customer support pattern
+  - Technical debt or maintainability concerns
+  - Major refactor, deprecation, migration, or product retirement
+  - Retrospective and continuous improvement review
+inputs:
+  - Project ownership, tier, support expectations, and pinned baseline
+  - Product roadmap, architecture, ADRs, dependencies, and platform inventory
+  - Defect, incident, support, security, telemetry, and release history
+  - Vendor lifecycle, licensing, compatibility, and data-retention constraints
+  - Backup/recovery, maintenance windows, and operational procedures
+outputs:
+  - Maintenance and lifecycle plan
+  - Dependency/platform support inventory
+  - Maintenance and technical debt register
+  - Upgrade/patch and compatibility plans
+  - Incident review and corrective actions
+  - Improvement proposals and measured outcomes
+  - Deprecation/retirement plans and maintenance health report
+procedure:
+  - Establish lifecycle ownership, support, and maintenance expectations
+  - Baseline dependencies, runtimes, platforms, and technical health
+  - Record maintenance items with evidence, impact, owners, and dates
+  - Prioritize recommendations through product and risk governance
+  - Plan upgrades with compatibility, tests, and recovery
+  - Execute focused maintenance through engineering and release gates
+  - Review incidents and recurring defects for systemic causes
+  - Track technical debt and measurable improvement opportunities
+  - Plan controlled deprecation and retirement
+  - Report lifecycle health and submit reusable improvements through governance
+quality_checks:
+  - Maintainer and expected lifecycle are explicit
+  - EOL/support claims use current authoritative sources
+  - Maintenance items have evidence, impact, owner, and status
+  - Priority and risk acceptance remain with authorized decision-makers
+  - Upgrades include compatibility, testing, and recovery planning
+  - Incident actions have owners and measurable completion criteria
+  - Deprecation covers consumers, data, retention, and shutdown controls
+  - Deferred risks and next review dates are visible
+tools:
+  - Repository and dependency inventory tools
+  - Vendor/project lifecycle and security advisory sources
+  - Issue/project tracking and incident review systems
+  - Project-selected testing, scanning, CI/CD, and observability tools
+references:
+  - references/maintenance-lifecycle-and-dependencies.md
+  - references/incident-learning-and-technical-debt.md
+  - references/upgrade-deprecation-and-retirement.md
+limitations:
+  - Does not own product roadmap priority or approve risk acceptance
+  - Does not authorize production changes, destructive actions, or service retirement
+  - Does not replace QA, Security, DevOps, or Observability responsibilities
