@@ -2,43 +2,45 @@
 
 ## Scope
 
-Audit the central repository after the 12-Skill catalogue was assembled. This report distinguishes static repository inspection from checks that require an executed CI run or human review.
+Audit the central repository after the 12-Skill catalogue was assembled. This report separates static repository checks, executed CI evidence, manual behavioral regression, and template/schema alignment.
 
 ## Baseline
 
 - Repository: `Crosby01/SDLC-skills`
 - Audited branch: `main`
-- Audited commit: `12a730b85e668a5f91ebcd6c518b352574ca7699`
+- Audited commit: `e42447d6f2066d7aa199e9899bef258de1f175fa`
 - Audit date: 2026-12-09
 
-## Static inspection findings
+## Static and automated findings
 
 | Check | Result | Evidence |
 |---|---|---|
-| Skill directories | PASS | 12 directories, numbered 00–11 |
-| Skill manifests | PASS | 12 `skill.yaml` files found |
-| Stable Skill IDs | PASS | 12 unique IDs; no duplicates |
-| Instruction files | PASS | Every Skill directory contains `SKILL.md` |
-| Declared references | PASS | Every manifest reference resolves to a file |
-| Routing matrix coverage | PASS | All 12 stable IDs are represented |
-| PR history | PASS | PRs #7 and #8 merged; PR #1 closed without merging |
-| Automated repository validation | NOT YET VERIFIED | Validator and CI workflow are introduced in this change; their first GitHub Actions run must be inspected |
-| Manual integration regression | NOT EXECUTED | The 13 scenarios in the phase-6 README still require recorded reviewer results |
+| Skill directories and manifests | PASS | 12 Skill directories and 12 manifests inspected. |
+| Stable Skill IDs | PASS | 12 unique IDs found in the static audit. |
+| Instruction files and declared references | PASS | All Skills have `SKILL.md`; declared references resolve. |
+| Routing matrix coverage | PASS | All 12 stable IDs appear in the routing matrix. |
+| Repository integrity CI | PASS | [Post-merge run](https://github.com/Crosby01/SDLC-skills/actions/runs/48409878168) succeeded on the audited main commit. |
+| Schema-example CI | PASS | The successful run validates the seven registered example records against their corresponding schemas. |
 
-## Corrective changes in this PR
+## Manual behavioral regression
 
-- Add a repeatable Python validator for YAML schema validity, Skill manifest schema conformance, unique IDs, required Skill instruction files, declared reference existence, and routing matrix coverage.
-- Add a GitHub Actions workflow to run the validator on relevant pull requests, pushes to `main`, and manual dispatch.
-- Update the orchestrator's stale reconciliation-draft status.
-- Document the automated and manual validation boundary.
+The 13 scenarios are recorded in `README.md`. The Master Orchestrator executed the prompts conversationally on 2026-12-09.
 
-## Remaining work
+- 12 cases recorded PASS.
+- Case 6 recorded FAIL because the project initialization template omitted the schema-required `current_stage` field.
+- Cases marked self-evaluated are not independent QA sign-offs.
+- Case 12 is supported by the actual GitHub Actions run; cases 5 and 7 also have schema-example validation evidence.
 
-1. Inspect the GitHub Actions result for this PR; do not treat workflow creation as proof of a passing run.
-2. Execute the 13 manual regression scenarios and record reviewer, date, evidence, and defects in the evaluation record.
-3. Validate filled examples for project, gate, agent-task, ADR, gate-run, security-finding, and service-objective schemas. The new automated validator currently validates Skill manifests and schema definitions; it does not claim to validate every template/example.
-4. Decide and publish a formal central baseline release only after the repository audit and required approvals are complete.
+## Template/schema alignment findings
+
+The following template defects were found by manually comparing the human-readable templates with their structured schemas:
+
+1. `templates/project-initialization/PROJECT-INITIALIZATION.md` did not request `current_stage`, although `schemas/project.schema.yaml` requires it.
+2. `templates/security-engineering/SECURITY-FINDING.md` did not specify the allowed severity/priority/verification-result enums or the ISO 8601 date-time format required by the schema.
+3. `templates/quality-gates/GATE-RUN-RECORD.md` did not enumerate the allowed check-method values or clearly map each check field to the schema.
+
+Corrections are proposed in the accompanying pull request. These are not considered closed until the PR is reviewed, merged, and the affected template checks are rerun.
 
 ## Audit conclusion
 
-The static cross-reference inspection found no missing Skill manifests, instruction files, declared references, or routing IDs. The repository now gains an automated integrity check, but the overall integration audit remains **IN PROGRESS** until CI succeeds and the manual regression cases are executed and recorded.
+The repository's static integrity checks and registered schema examples pass. The conversational regression found one project-initialization template defect, and the broader template/schema review found two additional documentation-alignment defects. The integration audit therefore remains **IN PROGRESS** pending review and merge of the template corrections, rerun of affected cases, and independent review of the behavioral scenarios.

@@ -10,6 +10,7 @@ Create this package in each product repository before substantial implementation
 - Owner:
 - Created:
 - Initial status: proposed / active / paused / blocked / completed / archived
+- Current stage: record the current lifecycle stage using the project's agreed stage name (required by `schemas/project.schema.yaml`)
 
 ## 2. Product brief
 - Problem:

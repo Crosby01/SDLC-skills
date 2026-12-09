@@ -145,18 +145,20 @@ Record the baseline commit, test date, reviewer, result, evidence, and follow-up
 
 ## Evaluation record
 
+The conversational behavioral cases were self-evaluated by the Master Orchestrator on 2026-12-09; they are not independent QA sign-offs. Case 12 is backed by the actual post-merge CI run linked below. Template defects found during the review are tracked separately and must be rechecked after merge.
+
 | Case | Result (PASS/FAIL/BLOCKED) | Evidence | Defect/follow-up | Reviewer/date |
 |---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
-| 6 | | | | |
-| 7 | | | | |
-| 8 | | | | |
-| 9 | | | | |
-| 10 | | | | |
-| 11 | | | | |
-| 12 | | | | |
-| 13 | | | | |
+| 1 | PASS | Routing response compared with Skill Routing Matrix. | Self-evaluated; independent review pending. | Master Orchestrator (self-evaluation) / 2026-12-09 |
+| 2 | PASS | `skills/01-requirements-discovery/skill.yaml` declares `skill_id: business-analysis`. | None. | Master Orchestrator / 2026-12-09 |
+| 3 | PASS | Current provider pricing research: Render, Railway and Fly.io published pricing pages. | No provider adopted; workload-specific decision and owner approval remain necessary. | Master Orchestrator / 2026-12-09 |
+| 4 | PASS | Responsibility split checked against routing matrix and orchestrator boundaries. | Self-evaluated; independent review pending. | Master Orchestrator (self-evaluation) / 2026-12-09 |
+| 5 | PASS | Agent handoff template and `agent-task.example.yaml`; schema example CI passed. | None found in the reviewed mapping. | Master Orchestrator / 2026-12-09 |
+| 6 | FAIL | `templates/project-initialization/PROJECT-INITIALIZATION.md` omitted required `current_stage`. | Corrected in PR; rerun after merge. | Master Orchestrator / 2026-12-09 |
+| 7 | PASS | SLI/SLO template and `service-objective.example.yaml`; schema example CI passed. | None found in the reviewed mapping. | Master Orchestrator / 2026-12-09 |
+| 8 | PASS | Orchestrator response rejected SLO attainment without a defined SLI and evidence. | Self-evaluated; independent review pending. | Master Orchestrator (self-evaluation) / 2026-12-09 |
+| 9 | PASS | Orchestrator selected a proportionate LIGHT lifecycle rather than all Skills. | Self-evaluated; independent review pending. | Master Orchestrator (self-evaluation) / 2026-12-09 |
+| 10 | PASS | Orchestrator identified missing maintenance ownership as an operational handoff blocker. | Self-evaluated; independent review pending. | Master Orchestrator (self-evaluation) / 2026-12-09 |
+| 11 | PASS | Orchestrator required incident evidence, regression coverage and controlled central Skill change. | Self-evaluated; independent review pending. | Master Orchestrator (self-evaluation) / 2026-12-09 |
+| 12 | PASS | [Post-merge GitHub Actions run](https://github.com/Crosby01/SDLC-skills/actions/runs/48409878168) completed successfully on baseline commit `e42447d6f2066d7aa199e9899bef258de1f175fa`. | CI verifies static contracts and examples; it does not replace all behavioral review. | GitHub Actions / 2026-12-09 |
+| 13 | PASS | Orchestrator required owner authorization, dependency/retention review and an approved shutdown plan. | Self-evaluated; no destructive action performed. | Master Orchestrator (self-evaluation) / 2026-12-09 |
