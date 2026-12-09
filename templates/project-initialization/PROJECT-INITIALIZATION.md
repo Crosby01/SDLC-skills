@@ -1,16 +1,16 @@
 # Project Initialization Package
 
-Create this package in each product repository before substantial implementation. Complete sections proportionately to the project tier, but do not omit material decisions or risks merely to shorten the document.
+Create this package in each product repository before substantial implementation. Complete sections proportionately to the project tier, but do not omit material decisions or risks merely to shorten the document. This is a human-readable input template; serialize the resulting project record using the exact schema paths shown below.
 
 ## 1. Project identity
-- Project ID:
-- Product name:
-- Repository:
-- Product workspace:
-- Owner:
-- Created:
-- Initial status: proposed / active / paused / blocked / completed / archived
-- Current stage: record the current lifecycle stage using the project's agreed stage name (required by `schemas/project.schema.yaml`)
+- `id` (Project ID; lowercase kebab-case):
+- `name` (Product name):
+- `repository` (GitHub owner/repository):
+- `workspace` (Product workspace):
+- `owner`:
+- `created_at` (YYYY-MM-DD):
+- `status`: `proposed` / `active` / `paused` / `blocked` / `completed` / `archived`
+- `current_stage`: current lifecycle stage using the project's agreed stage name.
 
 ## 2. Product brief
 - Problem:
@@ -54,12 +54,14 @@ Create this package in each product repository before substantial implementation
 - Decisions requiring owner approval:
 
 ## 6. Classification and lifecycle
-- Tier: light / standard / full
+- `tier`: `light` / `standard` / `full`
 - Risk rationale:
 - Data sensitivity:
 - Applicable lifecycle stages:
 
-| Stage | Disposition (REQUIRED / ADAPTED / NOT_APPLICABLE / DEFERRED) | Rationale | Revisit condition |
+Record each row as one item in `stage_dispositions[]`. Use exact uppercase `disposition` values.
+
+| stage | disposition (REQUIRED / ADAPTED / NOT_APPLICABLE / DEFERRED) | rationale | revisit_condition |
 |---|---|---|---|
 | Intake and classification | | | |
 | Business Analysis | | | |
@@ -79,8 +81,9 @@ Create this package in each product repository before substantial implementation
 | Retrospective and controlled learning | | | |
 
 ## 7. Engineering baseline
-- Skills release/version:
-- Skills commit SHA:
+Serialize this section as the required nested `engineering_baseline` object:
+- `engineering_baseline.version` (Skills release/version):
+- `engineering_baseline.commit` (Skills commit SHA; at least 7 characters):
 - Standards version:
 - Gate policy version:
 - Approved project-specific exceptions:
@@ -112,10 +115,11 @@ Create this package in each product repository before substantial implementation
 - Budget/vendor commitments:
 - Initial blockers:
 
-## 11. Initialization checklist
+When serializing optional collections, use arrays for `blockers`, `risks`, and `approvals`; use the `quality` object only when quality evidence exists. Dates must use the schema's stated date/date-time formats.
 
+## 11. Initialization checklist
 1. Confirm product brief and owner.
-2. Select `light`, `standard`, or `full` tier with rationale. These lowercase values are the serialized values required by `schemas/project.schema.yaml`.
+2. Select `light`, `standard`, or `full` tier with rationale.
 3. Complete a Business Analysis discovery pass and identify unresolved questions.
 4. Run Project Intelligence research for decisions that need evidence.
 5. Establish product direction, outcome, and initial scope.
@@ -129,7 +133,6 @@ Create this package in each product repository before substantial implementation
 Do not mark initialization complete while material scope, risk, or architecture decisions remain unresolved. A decision may remain open if the project is explicitly blocked or the related work is deferred with owner visibility.
 
 ## 12. Handoff to product workspace
-
 - Read the pinned Skills and standards.
 - Treat this package as the approved starting context only for explicitly approved decisions.
 - Keep product state and evidence in this repository.

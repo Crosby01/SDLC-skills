@@ -1,51 +1,41 @@
 # Service Indicator and Objective Record
 
-Use one record per service objective. Keep candidate targets separate from approved objectives. The structured field names and enum values below align with `schemas/service-objective.schema.yaml`.
+Use one record per service objective. Keep candidate targets separate from approved objectives. Serialize using `schemas/service-objective.schema.yaml`.
 
 ## Identity and ownership
-- Objective ID:
-- Service:
-- Workflow (if applicable):
-- Owner: (schema field `owner`)
-- Technical owner:
-- Review date:
-- Status: `draft` / `proposed` / `approved` / `active` / `retired`
+- `objective_id`:
+- `service`:
+- `workflow` (optional):
+- `owner`:
+- `review_date`: YYYY-MM-DD
+- `status`: `draft` / `proposed` / `approved` / `active` / `retired`
 
 ## Service Level Indicator (SLI)
-- Name:
-- Definition:
-- Good event:
-- Total event population:
-- Unit:
-- Direction: `higher_is_better` / `lower_is_better` / `within_range`
-- Measurement source:
-- Evaluation window:
-- Exclusions and rationale:
+Serialize these fields inside the required nested `sli` object:
+- `sli.name`:
+- `sli.definition`:
+- `sli.good_event`:
+- `sli.total_event_population`:
+- `sli.unit`:
+- `sli.direction`: `higher_is_better` / `lower_is_better` / `within_range`
+
+## Measurement
+- `measurement_source`:
+- `evaluation_window`:
+- `exclusions[]`: one string per exclusion, with rationale.
 
 ## Target and approval
-- Target value:
-- Target description:
-- Target type: `internal_objective` / `contractual_sla` / `regulatory_requirement` / `proposed`
-- Approved by:
-- Approved at (ISO 8601):
-- Evidence/approval reference:
+Serialize these fields inside the optional nested `target` object:
+- `target.value`:
+- `target.description`:
+- `target.target_type`: `internal_objective` / `contractual_sla` / `regulatory_requirement` / `proposed`
+- `target.approved_by`:
+- `target.approved_at`: ISO 8601 date-time
 
 Do not mark an objective `approved` or `active` without the appropriate owner approval. An internal objective is not automatically a contractual SLA or regulatory requirement.
 
-## Error budget policy (if adopted)
-- Calculation:
-- Reporting:
-- Burn thresholds:
-- Decision authority:
-- Agreed actions:
-- Exceptions:
-
 ## Measurement limitations
-- Data gaps:
-- Sampling:
-- Known bias:
-- Changes that invalidate comparison:
-- Retention/access constraints:
+- `limitations[]`: data gaps, sampling, known bias, changes that invalidate comparison, and retention/access constraints.
 
 ## Review history
 | Date | Change | Rationale | Approved by | Evidence |
