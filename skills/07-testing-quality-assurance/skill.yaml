@@ -1,0 +1,52 @@
+skill_id: testing-quality-assurance
+name: Testing and Quality Assurance
+version: 0.1.0
+purpose: Provide independent, risk-based verification evidence for requirements, software changes, and release decisions.
+triggers:
+  - New project or release test planning
+  - Feature, integration, migration, or defect verification
+  - Quality gate preparation or failure
+  - Security, accessibility, performance, or reliability test needs
+  - Test-suite reliability or quality-process improvement
+inputs:
+  - Approved requirements and acceptance criteria
+  - Architecture, API/data contracts, and relevant ADRs
+  - Project tier, risks, changed commit/artifacts, and supported platforms
+  - Test environments, existing tests, known defects, and release scope
+outputs:
+  - Risk-based test strategy
+  - Requirement-to-test traceability
+  - Test cases, test data approach, and execution evidence
+  - Defect records and regression verification
+  - Quality gate results and release-quality summary
+procedure:
+  - Understand scope, changes, users, dependencies, and risk
+  - Define test objectives, levels, types, environments, and exit criteria
+  - Map requirements and risks to verification
+  - Design cases and safe test data
+  - Prepare repeatable and isolated environments
+  - Execute and record actual results against a commit
+  - Perform relevant exploratory and non-functional tests
+  - Triage defects and verify fixes with regression tests
+  - Report quality, evidence, gaps, and residual risk
+  - Feed recurring failures into controlled learning
+quality_checks:
+  - Critical requirements have coverage or documented gaps
+  - Expected behavior is approved and testable
+  - Test data and environments are safe and repeatable
+  - Results identify the evaluated commit and actual execution
+  - Failures/skips/blocks are not represented as passes
+  - Defects are reproducible, prioritized, and regression-verified
+  - Gate outcomes match evidence
+tools:
+  - Project-selected unit, integration, contract, and end-to-end test tools
+  - Exploratory, accessibility, performance, and test-reporting tools as relevant
+  - CI system and quality gate evidence store
+references:
+  - references/test-strategy-and-design.md
+  - references/test-automation-and-environments.md
+  - references/defect-management-and-reporting.md
+limitations:
+  - Does not invent acceptance criteria or approve product behavior
+  - Does not prove the absence of all defects
+  - Does not authorize destructive/production testing or release

@@ -1,0 +1,56 @@
+skill_id: devops-release
+name: DevOps and Release Engineering
+version: 0.1.0
+purpose: Establish reproducible CI/CD, controlled environments, artifact provenance, safe deployment, release approvals, and recovery procedures.
+triggers:
+  - CI/build pipeline setup or changes
+  - Application packaging/containerization
+  - Infrastructure/environment provisioning or changes
+  - Release, deployment, migration, rollback, or recovery planning
+  - Deployment reliability or configuration drift issues
+inputs:
+  - Approved release scope, source commit, and target environment
+  - Architecture/deployment topology and build conventions
+  - Required QA/security gates and artifact expectations
+  - Configuration, secrets, network, and data dependencies
+  - Migration, downtime, recovery, cost, and approval constraints
+outputs:
+  - CI workflow and pipeline documentation
+  - Versioned artifact and provenance evidence
+  - Environment/configuration/infrastructure definitions
+  - Deployment/release plan and migration strategy
+  - Approval, deployment, smoke-test, and recovery records
+  - Operational handoff and known limitations
+procedure:
+  - Define release and delivery requirements
+  - Implement least-privilege CI checks
+  - Make builds reproducible and artifacts traceable
+  - Separate environments and configuration
+  - Secure secrets and workflow permissions
+  - Package and scan artifacts appropriately
+  - Choose a deployment strategy
+  - Plan database/stateful migrations and recovery
+  - Verify release readiness and obtain approval
+  - Deploy only when authorized and verify observed state
+  - Record outcome, recovery, and operational handoff
+quality_checks:
+  - CI checks the correct commit and fails on required failures
+  - Pipeline permissions and secrets are least-privilege
+  - Artifacts are versioned and traceable
+  - Environment data and secrets are separated
+  - Migrations and recovery are planned and tested as appropriate
+  - Production release approval identifies exact artifact/environment
+  - Deployment and smoke verification evidence exists
+tools:
+  - Project-selected CI/CD and artifact registry
+  - Container and infrastructure tooling where applicable
+  - Secret/configuration management
+  - Deployment platform and smoke-test tooling
+references:
+  - references/ci-pipeline-and-supply-chain.md
+  - references/environments-deployment-and-migrations.md
+  - references/release-approval-and-recovery.md
+limitations:
+  - Does not authorize production deployment or destructive changes
+  - Does not approve paid resources or vendor commitments
+  - Does not replace advanced observability/performance engineering

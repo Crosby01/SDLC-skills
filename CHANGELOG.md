@@ -4,23 +4,23 @@ All notable changes to this repository are recorded here.
 
 ## Unreleased
 
-### Reconciled
-- Consolidated the operating principles, source-of-truth rules, lifecycle rationale, initialization sequence, state tracking, autonomy boundaries, versioning, and completion criteria from the earlier orchestrator draft into the current orchestrator specification.
-- Consolidated the richer engineering practices and technology-selection criteria into the current engineering standards.
-- Expanded quality-gate definition, safety, evidence freshness, run records, human review, and illustrative executable gate guidance.
-- Extended project, gate, and Skill schemas while preserving the current field conventions.
-- Expanded the project initialization, research, and agent handoff templates instead of keeping duplicate legacy template paths.
-- Added a gate-run evidence template and schema.
+### Added
+- Testing & Quality Assurance skill for risk-based test strategy, test design, execution, defect management, quality gates, and evidence-based test reporting.
+- Security Engineering skill for threat modeling, secure design and implementation review, vulnerability management, security verification, and security release assessment.
+- DevOps & Release Engineering skill for CI/CD, infrastructure/environment management, deployment strategies, release controls, and recovery planning.
+- Test strategy, test case, defect, threat model, security finding, CI/CD, release plan, and deployment run-record templates.
+- Security finding schema and Phase 4 manual regression cases.
 
-### Existing specialist Skills
-- Business Analysis and Project Intelligence.
-- Product Management and System Architecture.
-- UI/UX Design, Backend Engineering, and Frontend Engineering.
+### Clarified
+- Testing and QA report quality confidence based on explicit coverage and evidence; no test suite proves the absence of defects.
+- Security findings have severity, exploitability/context, affected assets, remediation, verification, and disposition; risk acceptance requires an authorized owner.
+- Deployment automation does not imply deployment approval. Production releases and destructive changes remain approval-controlled.
+- Advanced observability/performance engineering and post-release maintenance/improvement remain separate specialist responsibilities.
 
 ## 0.1.0 — 2026-12-09
 
 ### Added
-- Master orchestrator operating specification.
-- Reusable engineering standards and quality gate policy.
-- Initial project, gate, skill, agent-task, and ADR schemas.
-- Project initialization, research report, and agent handoff templates.
+- Master orchestrator operating specification, reusable engineering standards, and quality gate policy.
+- Project, gate, Skill, agent-task, ADR, and gate-run schemas.
+- Project initialization, research, agent handoff, quality gate, and architecture templates.
+- Business Analysis, Project Intelligence, Product Management, System Architecture, UI/UX Design, Backend Engineering, and Frontend Engineering skills.
