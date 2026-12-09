@@ -1,0 +1,18 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: SDLC Specialist Skill
+type: object
+required: [skill_id, name, version, purpose, triggers, inputs, outputs, procedure]
+properties:
+  skill_id: { type: string }
+  name: { type: string }
+  version: { type: string, pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+$" }
+  purpose: { type: string }
+  triggers: { type: array, items: { type: string } }
+  inputs: { type: array, items: { type: string } }
+  outputs: { type: array, items: { type: string } }
+  procedure: { type: array, items: { type: string } }
+  quality_checks: { type: array, items: { type: string } }
+  tools: { type: array, items: { type: string } }
+  references: { type: array, items: { type: string } }
+  limitations: { type: array, items: { type: string } }
+additionalProperties: false

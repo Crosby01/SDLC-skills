@@ -1,0 +1,52 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: SDLC Agent Task Contract
+type: object
+required: [task_id, provider, mode, repository, objective, scope, acceptance_criteria, permissions, status]
+properties:
+  task_id: { type: string }
+  provider:
+    type: object
+    required: [name, agent_role]
+    properties:
+      name: { type: string, description: "Provider or agent identifier, e.g. claude-code" }
+      model: { type: string }
+      agent_role: { type: string }
+  mode: { enum: [manual, github_event, api_orchestrated] }
+  repository: { type: string }
+  base_branch: { type: string }
+  working_branch: { type: string }
+  objective: { type: string }
+  context_refs: { type: array, items: { type: string } }
+  scope:
+    type: object
+    properties:
+      allowed_paths: { type: array, items: { type: string } }
+      excluded_paths: { type: array, items: { type: string } }
+      allowed_actions: { type: array, items: { type: string } }
+      prohibited_actions: { type: array, items: { type: string } }
+  acceptance_criteria: { type: array, minItems: 1, items: { type: string } }
+  constraints: { type: array, items: { type: string } }
+  permissions:
+    type: object
+    required: [network, secrets, merge, production]
+    properties:
+      network: { enum: [none, approved_only, unrestricted] }
+      secrets: { enum: [none, explicitly_scoped] }
+      merge: { type: boolean }
+      production: { type: boolean }
+  status:
+    enum: [proposed, approved, dispatched, in_progress, returned, reviewed, accepted, rework, rejected, blocked, cancelled]
+  return_requirements:
+    type: array
+    items: { type: string }
+  result:
+    type: object
+    properties:
+      summary: { type: string }
+      commit: { type: string }
+      pull_request: { type: string }
+      changed_files: { type: array, items: { type: string } }
+      tests: { type: array, items: { type: string } }
+      limitations: { type: array, items: { type: string } }
+      follow_up_questions: { type: array, items: { type: string } }
+additionalProperties: false
