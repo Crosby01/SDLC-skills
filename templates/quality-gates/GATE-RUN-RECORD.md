@@ -27,7 +27,7 @@ Record one entry per check.
 - status: `PASS` / `FAIL` / `BLOCKED` / `SKIPPED` / `WARNING`
 - evidence:
 - notes:
-- approved_skip_reason (required when a check is skipped under an approved waiver):
+- approved_skip_reason: (required when a check is skipped under an approved waiver)
 
 For command checks, record the exact command, exit code, and relevant output. Never paste secrets or sensitive production data into evidence. A skipped required check is not a pass.
 
