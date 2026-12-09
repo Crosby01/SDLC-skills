@@ -1,0 +1,58 @@
+# Draft specialist Skill contract (illustrative YAML)
+schema_version: 1
+required:
+  - skill_id
+  - name
+  - version
+  - purpose
+  - activation
+  - inputs
+  - outputs
+  - procedure
+  - quality_checks
+fields:
+  skill_id: string
+  name: string
+  version: string
+  status:
+    enum: [draft, proposed, approved, deprecated]
+  purpose: string
+  activation:
+    triggers: array
+    exclusions: array
+  applicability:
+    tiers: [light, standard, full]
+    lifecycle_stages: array
+  inputs:
+    type: array
+    item_fields: [name, required, description]
+  outputs:
+    type: array
+    item_fields: [name, format, destination, description]
+  procedure:
+    type: array
+    items: string
+  quality_checks:
+    type: array
+    items: string
+  tools:
+    type: array
+    items: string
+  safety_and_permissions:
+    type: array
+    items: string
+  references:
+    type: array
+    items: string
+  regression_tests:
+    type: array
+    items: string
+  changelog:
+    type: array
+    items: string
+rules:
+  - The main SKILL.md should remain concise and route to supporting references.
+  - A Skill must define when it activates and when it must not activate.
+  - Outputs must be explicit and stored in the product repository where appropriate.
+  - Skills provide procedures and guardrails; they do not grant permissions.
+  - Changes to approved Skills require review, regression checks, and a version update.

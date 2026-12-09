@@ -1,0 +1,50 @@
+# Draft quality gate schema (illustrative YAML contract)
+schema_version: 1
+required:
+  - gate_id
+  - gate_version
+  - stage
+  - checks
+  - result
+fields:
+  gate_id: string
+  gate_version: integer
+  stage: string
+  tier:
+    enum: [light, standard, full]
+  preconditions:
+    type: array
+    items: string
+  checks:
+    type: array
+    item_required: [id, required, pass_condition]
+    item_fields:
+      id: string
+      required: boolean
+      method:
+        enum: [command, test, evidence_file, human_review, external_check]
+      command: string
+      evidence: string
+      pass_condition: string
+      timeout_seconds: integer
+      notes: string
+  result:
+    allowed_values: [PASS, REWORK, BLOCKED]
+  evidence:
+    type: array
+    item_fields:
+      path_or_url: string
+      commit: string
+      captured_at: datetime
+  approval:
+    type: object
+    fields:
+      required: boolean
+      approver: string
+      approved_at: datetime
+      decision: string
+rules:
+  - A required check without verifiable evidence cannot pass.
+  - A failed required check yields REWORK unless an external blocker prevents execution, in which case BLOCKED may apply.
+  - Skipped required checks cannot be silently treated as passed.
+  - Commands must be reviewed for safety before execution.

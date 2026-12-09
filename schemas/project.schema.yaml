@@ -1,0 +1,68 @@
+# Draft project manifest schema (illustrative YAML contract)
+schema_version: 1
+required:
+  - id
+  - name
+  - repository
+  - tier
+  - status
+  - current_stage
+  - engineering_baseline
+fields:
+  id:
+    type: string
+    description: Stable kebab-case project identifier.
+  name:
+    type: string
+  repository:
+    type: string
+    description: GitHub owner/repository.
+  workspace:
+    type: string
+    description: Human-readable ChatGPT or other working space; not assumed to be programmatically addressable.
+  owner:
+    type: string
+  tier:
+    type: enum
+    values: [light, standard, full]
+  status:
+    type: enum
+    values: [proposed, active, blocked, paused, completed, archived]
+  current_stage:
+    type: string
+  engineering_baseline:
+    type: object
+    required: [version, commit]
+    fields:
+      version: string
+      commit: string
+  stage_dispositions:
+    type: array
+    item_fields:
+      stage: string
+      disposition:
+        enum: [required, adapted, not_applicable, deferred]
+      rationale: string
+      approved_by: string
+  latest_gate:
+    type: object
+    fields:
+      id: string
+      result:
+        enum: [PASS, REWORK, BLOCKED]
+      evidence_path: string
+      commit: string
+  blockers:
+    type: array
+    items: string
+  risks:
+    type: array
+    items: string
+  next_action:
+    type: string
+  updated_at:
+    type: date
+notes:
+  - Keep secrets and sensitive personal data out of this manifest.
+  - Product-specific state belongs in the product repository.
+  - This draft contract must be converted to a formally validated schema before automation depends on it.
