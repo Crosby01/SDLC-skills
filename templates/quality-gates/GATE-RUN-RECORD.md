@@ -1,39 +1,44 @@
 # Quality Gate Run Record
 
-- Project ID:
-- Gate ID:
-- Gate version:
-- Evaluated commit SHA:
-- Artifact version (if applicable):
-- Executed at (ISO 8601):
-- Environment:
-- Executed by:
-- Overall result: PASS / REWORK / BLOCKED
+Complete one record per gate execution. Field names and enum values below map directly to `schemas/gate-run.schema.yaml`.
+
+## Run identity
+- project_id:
+- gate_id:
+- gate_version: integer, minimum 1
+- commit_sha: evaluated commit
+- artifact_version (if applicable):
+- executed_at: ISO 8601 date-time
+- environment:
+- executed_by:
+- result: `PASS` / `REWORK` / `BLOCKED`
 
 ## Check results
 
-| Check ID | Required? | Method | Expected result | Actual result | Status | Evidence |
-|---|---|---|---|---|---|---|
-| | | | | | PASS / FAIL / BLOCKED / SKIPPED / WARNING | |
+Record one entry per check.
 
-For command checks, record the exact command, exit code, and relevant output. Never paste secrets or sensitive production data into evidence.
+- check_id:
+- required: `true` / `false`
+- method: `command` / `test` / `evidence_file` / `human_review` / `external_check`
+- command (when method is `command`):
+- exit_code (when a command was executed):
+- expected:
+- actual:
+- status: `PASS` / `FAIL` / `BLOCKED` / `SKIPPED` / `WARNING`
+- evidence:
+- notes:
+- approved_skip_reason: (required when a check is skipped under an approved waiver)
 
-## Skipped checks and waivers
-- Check:
-- Reason:
-- Approval reference:
-- Scope/expiry:
+For command checks, record the exact command, exit code, and relevant output. Never paste secrets or sensitive production data into evidence. A skipped required check is not a pass.
 
 ## Blockers and defects
-| Item | Impact | Remediation owner | Next action |
-|---|---|---|---|
+- blockers:
+- defects:
+- remediation_owner:
 
 ## Review and approval
-- Reviewer:
-- Review scope:
-- Approval required:
-- Approver:
-- Approval reference/date:
-- Notes:
+- reviewer:
+- approver:
+- approval_reference:
 
-A waiver or skipped check is not an ordinary PASS. Record the decision separately and apply the gate policy.
+A gate result is `PASS`, `REWORK`, or `BLOCKED`. A waiver or skipped check is not an ordinary PASS. Record the decision separately and apply the gate policy.
