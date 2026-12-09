@@ -1,79 +1,135 @@
 # Project Initialization Package
 
-## Project identity
+Create this package in each product repository before substantial implementation. Complete sections proportionately to the project tier, but do not omit material decisions or risks merely to shorten the document.
+
+## 1. Project identity
 - Project ID:
 - Product name:
 - Repository:
 - Product workspace:
 - Owner:
 - Created:
+- Initial status:
 
-## Product brief
+## 2. Product brief
 - Problem:
 - Target users:
-- Proposed solution:
+- Proposed solution (hypothesis until validated):
 - Business model (if relevant):
 - Desired outcomes:
 - Success measures:
 - Out of scope:
 
-## Business analysis
-- Stakeholders:
-- User personas:
-- Main user journeys:
+## 3. Business analysis
+- Stakeholders and user roles:
+- Main user journeys/workflows:
 - Business rules:
 - Functional requirements:
 - Non-functional requirements:
 - Assumptions:
 - Risks and dependencies:
 - Open questions:
+- Requirements approval status:
 
-## Project intelligence
+## 4. Product strategy
+- Product vision:
+- Target segment and value proposition:
+- Strategic outcome:
+- MVP outcome and scope:
+- Priorities and exclusions:
+- Outcome/guardrail metrics:
+- Roadmap horizon:
+- Product decision owner and approval:
+
+## 5. Project intelligence
 - Product/category research:
 - Competitor and UX pattern research:
 - Technology/tool research:
 - Alternatives considered:
 - Recommendation and rationale:
 - Sources and research date:
+- Confidence and evidence gaps:
 - Cost/operational implications:
 - Decisions requiring owner approval:
 
-## Classification
+## 6. Classification and lifecycle
 - Tier: LIGHT / STANDARD / FULL
 - Risk rationale:
-- Applicable lifecycle stages: REQUIRED / ADAPTED / NOT_APPLICABLE / DEFERRED
-- Deferred-stage revisit condition:
+- Data sensitivity:
+- Applicable lifecycle stages:
 
-## Engineering baseline
-- Skills release:
+| Stage | Disposition (REQUIRED / ADAPTED / NOT_APPLICABLE / DEFERRED) | Rationale | Revisit condition |
+|---|---|---|---|
+| Intake and classification | | | |
+| Business Analysis | | | |
+| Product Management | | | |
+| Requirements | | | |
+| Project Intelligence | | | |
+| System Architecture | | | |
+| UI/UX Design | | | |
+| Planning | | | |
+| Backend Engineering | | | |
+| Frontend Engineering | | | |
+| Testing and QA | | | |
+| Security Engineering | | | |
+| DevOps and Release | | | |
+| Observability and Performance | | | |
+| Maintenance and Improvement | | | |
+
+## 7. Engineering baseline
+- Skills release/version:
 - Skills commit SHA:
 - Standards version:
-- Approved exceptions:
+- Gate policy version:
+- Approved project-specific exceptions:
 
-## Architecture and plan
+## 8. Architecture and plan
 - Initial architecture:
+- System boundaries and external dependencies:
 - Key ADRs:
+- Data ownership and security concerns:
 - Milestones:
 - Initial tasks:
 - Dependencies:
 
-## Quality and delivery
+## 9. Quality and delivery
 - Acceptance criteria:
 - Required gates:
 - Test strategy:
 - Security/privacy considerations:
 - Deployment target:
+- Rollback/recovery approach:
 - Observability and support plan:
 
-## Governance
+## 10. Governance
 - Approved scope:
 - Actions requiring owner approval:
 - External agents/providers approved:
+- Agent permissions and restrictions:
 - Data-sharing restrictions:
+- Budget/vendor commitments:
 - Initial blockers:
 
-## Handoff to product workspace
-- Read the pinned skills and standards.
-- Treat this initialization package as the approved starting context.
+## 11. Initialization checklist
+
+1. Confirm product brief and owner.
+2. Select LIGHT, STANDARD, or FULL tier with rationale.
+3. Complete a Business Analysis discovery pass and identify unresolved questions.
+4. Run Project Intelligence research for decisions that need evidence.
+5. Establish product direction, outcome, and initial scope.
+6. Record lifecycle stage dispositions and revisit conditions.
+7. Draft architecture and a delivery plan.
+8. Pin the central Skills release/version and commit SHA.
+9. Define applicable gates and acceptance criteria.
+10. Record approvals, risks, and blockers.
+11. Confirm the first authorized next action.
+
+Do not mark initialization complete while material scope, risk, or architecture decisions remain unresolved. A decision may remain open if the project is explicitly blocked or the related work is deferred with owner visibility.
+
+## 12. Handoff to product workspace
+
+- Read the pinned Skills and standards.
+- Treat this package as the approved starting context only for explicitly approved decisions.
 - Keep product state and evidence in this repository.
-- Report decisions, blockers, and stage transitions to the Master registry.
+- Record subsequent decisions, approvals, blockers, gate results, and stage transitions.
+- Report the current state and next action to the Master registry.

@@ -1,0 +1,39 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: SDLC Quality Gate Run Record
+type: object
+required: [project_id, gate_id, gate_version, commit_sha, result, executed_at, checks]
+properties:
+  project_id: { type: string }
+  gate_id: { type: string }
+  gate_version: { type: integer, minimum: 1 }
+  commit_sha: { type: string, minLength: 7 }
+  artifact_version: { type: string }
+  result: { enum: [PASS, REWORK, BLOCKED] }
+  executed_at: { type: string, format: date-time }
+  environment: { type: string }
+  executed_by: { type: string }
+  checks:
+    type: array
+    items:
+      type: object
+      required: [check_id, required, status]
+      properties:
+        check_id: { type: string }
+        required: { type: boolean }
+        status: { enum: [PASS, FAIL, BLOCKED, SKIPPED, WARNING] }
+        method: { enum: [command, test, evidence_file, human_review, external_check] }
+        command: { type: string }
+        exit_code: { type: integer }
+        expected: { type: string }
+        actual: { type: string }
+        evidence: { type: array, items: { type: string } }
+        notes: { type: string }
+        approved_skip_reason: { type: string }
+      additionalProperties: false
+  blockers: { type: array, items: { type: string } }
+  defects: { type: array, items: { type: string } }
+  remediation_owner: { type: string }
+  reviewer: { type: string }
+  approver: { type: string }
+  approval_reference: { type: string }
+additionalProperties: false
