@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Smoke-check that schema-backed Markdown templates expose their contract fields.
+"""Presence-based smoke checks for schema-backed Markdown templates.
 
-This is a presence-based guard against template drift, not a replacement for
-JSON Schema validation or human semantic review.
+This catches accidental removal of documented schema paths and enum markers.
+It does not parse completed Markdown records, validate types, or prove semantic
+equivalence with JSON Schema. Filled YAML examples are validated separately by
+validate_repository.py.
 """
 
 from __future__ import annotations
@@ -14,39 +16,46 @@ ROOT = Path(__file__).resolve().parents[1]
 
 CONTRACTS: dict[str, tuple[str, ...]] = {
     "templates/project-initialization/PROJECT-INITIALIZATION.md": (
-        "Project ID:", "Product name:", "Repository:", "Product workspace:",
-        "Initial status:", "Current stage:", "Tier: light / standard / full",
-        "Skills release/version:", "Skills commit SHA:",
+        "`id`", "`name`", "`repository`", "`workspace`", "`status`",
+        "`current_stage`", "`tier`", "`engineering_baseline.version`",
+        "`engineering_baseline.commit`", "`stage_dispositions[]`",
+        "REQUIRED", "ADAPTED", "NOT_APPLICABLE", "DEFERRED",
     ),
     "templates/agent-handoff/AGENT-TASK.md": (
-        "Provider name:", "Agent role:", "provider.name", "provider.agent_role",
-        "manual", "github_event", "api_orchestrated", "Network:", "Secrets:",
-        "Merge:", "Production:", "Status:", "proposed", "in_progress", "cancelled",
+        "`task_id`", "`provider.name`", "`provider.agent_role`", "`provider.model`",
+        "`mode`", "`repository`", "`scope.allowed_paths[]`",
+        "`scope.excluded_paths[]`", "`acceptance_criteria[]`", "`constraints[]`",
+        "`permissions.network`", "`permissions.secrets`", "`permissions.merge`",
+        "`permissions.production`", "manual", "github_event", "api_orchestrated",
+        "approved_only", "explicitly_scoped",
     ),
     "templates/architecture-decisions/ADR-TEMPLATE.md": (
-        "ADR-NNN", "PROPOSED", "ACCEPTED", "REJECTED", "SUPERSEDED",
-        "**Status:**", "**Date:**", "Context", "Decision", "Options considered", "Positive",
-        "Negative", "Revisit conditions",
+        "`id`", "`title`", "`status`", "`date`", "`context`", "`decision`",
+        "`options[]`", "`options[].name`", "`consequences.positive[]`",
+        "`consequences.negative[]`", "`validation_evidence[]`", "`revisit_conditions[]`",
+        "PROPOSED", "ACCEPTED", "REJECTED", "SUPERSEDED",
     ),
     "templates/observability-performance/SLI-SLO-CATALOG.md": (
-        "Objective ID:", "Service:", "Name:", "Definition:", "Unit:",
-        "Direction:", "higher_is_better", "lower_is_better", "within_range",
-        "Measurement source:", "Evaluation window:", "Owner:",
-        "draft", "proposed", "approved", "active", "retired",
-        "internal_objective", "contractual_sla", "regulatory_requirement",
+        "`objective_id`", "`service`", "`owner`", "`status`", "`sli.name`",
+        "`sli.definition`", "`sli.unit`", "`measurement_source`",
+        "`evaluation_window`", "`target.target_type`", "`target.approved_at`",
+        "`exclusions[]`", "`limitations[]`", "higher_is_better",
+        "lower_is_better", "within_range", "contractual_sla", "regulatory_requirement",
     ),
     "templates/security-engineering/SECURITY-FINDING.md": (
-        "finding_id:", "title:", "reported_at:", "affected_component:",
-        "severity:", "critical", "informational", "priority:", "urgent",
-        "deferred", "status:", "NEW", "FALSE_POSITIVE", "description:",
-        "verification.result:", "NOT_RUN", "verification.verified_at:",
-        "due_date:", "expires_at:",
+        "`finding_id`", "`title`", "`reported_at`", "`affected_component`",
+        "`severity`", "`priority`", "`status`", "`description`",
+        "`affected_assets[]`", "`evidence[]`", "`compensating_controls[]`",
+        "`verification.result`", "`verification.verified_at`",
+        "`risk_acceptance.approver`", "`risk_acceptance.expires_at`",
+        "critical", "informational", "urgent", "deferred", "NOT_RUN",
     ),
     "templates/quality-gates/GATE-RUN-RECORD.md": (
-        "project_id:", "gate_id:", "gate_version:", "commit_sha:", "result:",
-        "executed_at:", "checks", "check_id:", "required:", "method:",
+        "`project_id`", "`gate_id`", "`gate_version`", "`commit_sha`",
+        "`executed_at`", "`result`", "`checks[]`", "`check_id`",
+        "`required`", "`method`", "`status`", "`evidence[]`",
+        "`blockers[]`", "`defects[]`", "`approved_skip_reason`",
         "command", "test", "evidence_file", "human_review", "external_check",
-        "status:", "SKIPPED", "approved_skip_reason:", "reviewer:", "approver:",
     ),
 }
 
@@ -72,7 +81,8 @@ def main() -> int:
             print(f" - {failure}")
         return 1
 
-    print("PASS: required schema-backed fields and enum markers are present in templates.")
+    print("PASS: documented schema paths and enum markers are present.")
+    print("NOTE: this is a presence-based smoke check, not semantic JSON Schema validation.")
     return 0
 
 

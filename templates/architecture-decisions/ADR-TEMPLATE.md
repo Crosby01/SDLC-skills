@@ -1,40 +1,37 @@
 # ADR-NNN: <Decision title>
 
-- **Status:** PROPOSED / ACCEPTED / REJECTED / SUPERSEDED
-- **Date:** YYYY-MM-DD
-- **Decision owner/approver:**
-- **Deciders:**
-- **Related requirements:**
-- **Related ADRs:**
+Use `schemas/adr.schema.yaml` for the serialized record. The exact schema mapping is shown in code formatting.
+
+- `id`: `ADR-NNN` (at least three digits)
+- `title`:
+- `status`: `PROPOSED` / `ACCEPTED` / `REJECTED` / `SUPERSEDED`
+- `date`: YYYY-MM-DD
+- `decision_owner`:
+- `approver`:
+- `related_requirements[]`:
+- `related_adrs[]`:
 
 ## Context
-
-What problem or architectural question requires a decision? Include relevant constraints and drivers.
+- `context`: what problem or architectural question requires a decision? Include relevant constraints and drivers.
 
 ## Decision
-
-State the selected approach clearly. A proposal is not accepted until the required approver records acceptance.
+- `decision`: state the selected approach clearly. A proposal is not accepted until the required approver records acceptance.
 
 ## Options considered
-
-| Option | Benefits | Costs/risks | Why selected/rejected |
-|---|---|---|---|
+Populate the required `options[]` array with one object per alternative. Each object contains:
+- `options[].name`:
+- `options[].benefits[]`:
+- `options[].risks[]`:
+- `options[].rationale`:
 
 ## Consequences
-
-### Positive
-- 
-
-### Negative / trade-offs
-- 
-
-### Risks and mitigations
-- 
+Serialize as the required nested `consequences` object:
+- `consequences.positive[]`:
+- `consequences.negative[]`:
+- `consequences.mitigations[]`:
 
 ## Validation and evidence
-
-What prototype, test, review, benchmark, or operational evidence supports this decision? Link actual evidence; do not claim unperformed validation.
+- `validation_evidence[]`: prototype, test, review, benchmark, or operational evidence. Link actual evidence; do not claim unperformed validation.
 
 ## Revisit conditions
-
-Which measurable event, requirement change, incident, cost threshold, or new evidence should trigger reconsideration?
+- `revisit_conditions[]`: measurable event, requirement change, incident, cost threshold, or new evidence that should trigger reconsideration.

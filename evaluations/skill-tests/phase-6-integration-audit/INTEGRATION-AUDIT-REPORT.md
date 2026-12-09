@@ -2,13 +2,13 @@
 
 ## Scope
 
-Audit the central repository after the 12-Skill catalogue was assembled. This report separates static repository checks, executed CI evidence, manual behavioral regression, and template/schema alignment.
+Audit the central repository after the 12-Skill catalogue was assembled. This report separates static repository checks, executed CI evidence, manual behavioral regression, and template/schema mapping review.
 
 ## Baseline
 
 - Repository: `Crosby01/SDLC-skills`
 - Audited branch: `main`
-- Audited commit: `e42447d6f2066d7aa199e9899bef258de1f175fa`
+- Audited commit: `ad81723f8f3c5746ea35ff999306bef4dd910ec7`
 - Audit date: 2026-12-09
 
 ## Static and automated findings
@@ -19,28 +19,39 @@ Audit the central repository after the 12-Skill catalogue was assembled. This re
 | Stable Skill IDs | PASS | 12 unique IDs found in the static audit. |
 | Instruction files and declared references | PASS | All Skills have `SKILL.md`; declared references resolve. |
 | Routing matrix coverage | PASS | All 12 stable IDs appear in the routing matrix. |
-| Repository integrity CI | PASS | [Post-merge run](https://github.com/Crosby01/SDLC-skills/actions/runs/48409878168) succeeded on the audited main commit. |
-| Schema-example CI | PASS | The successful run validates the seven registered example records against their corresponding schemas. |
+| Repository integrity and schema-example CI | PASS | [Post-merge run](https://github.com/Crosby01/SDLC-skills/actions/runs/48411083507) succeeded on this main commit. |
+| Template marker smoke-check | PASS | Same CI run completed the template-to-schema marker check. This is not semantic validation. |
 
 ## Manual behavioral regression
 
 The 13 scenarios are recorded in `README.md`. The Master Orchestrator executed the prompts conversationally on 2026-12-09.
 
-- 12 cases recorded PASS.
-- Case 6 recorded FAIL because the project initialization template omitted the schema-required `current_stage` field.
+- 13 cases are now recorded PASS.
+- Case 6 was rerun against the merged template: the required current stage is present, and the template explicitly maps the required nested engineering baseline version and commit fields.
 - Cases marked self-evaluated are not independent QA sign-offs.
-- Case 12 is supported by the actual GitHub Actions run; cases 5 and 7 also have schema-example validation evidence.
+- Case 12 is supported by actual GitHub Actions evidence; cases 5–7 also have registered schema-example CI evidence.
 
-## Template/schema alignment findings
+## Template/schema mapping review
 
-The following template defects were found by manually comparing the human-readable templates with their structured schemas:
+The merged templates were compared against their corresponding schema definitions.
 
-1. `templates/project-initialization/PROJECT-INITIALIZATION.md` did not request `current_stage`, although `schemas/project.schema.yaml` requires it.
-2. `templates/security-engineering/SECURITY-FINDING.md` did not specify the allowed severity/priority/verification-result enums or the ISO 8601 date-time format required by the schema.
-3. `templates/quality-gates/GATE-RUN-RECORD.md` did not enumerate the allowed check-method values or clearly map each check field to the schema.
+| Template | Mapping result | Notes |
+|---|---|---|
+| Project initialization | PASS after PR #12 | Required `current_stage` is present. The human-readable Engineering baseline fields correspond to required nested version/commit fields. |
+| Security finding | PASS after PR #12 | Required fields, severity/priority/status enums, verification-result enum, and date/date-time formats are documented. |
+| Quality gate run | PASS after PR #12 | Required run identity, result enum, check-method enum, check-status enum, and skip guard are documented. |
+| Agent task | PASS | Provider fields, mode/status/permission enums, scope, acceptance criteria, and result mapping are documented. |
+| Architecture decision | PASS | Required identity/status/date, context, decision, options, consequences, and evidence/revisit fields are represented. |
+| Service objective | PASS | Required identity, SLI, measurement, owner, status, target enum and approval timestamp are represented. |
 
-Corrections are proposed in the accompanying pull request. These are not considered closed until the PR is reviewed, merged, and the affected template checks are rerun.
+The Markdown templates are human-readable guides, not directly schema-validated data. The repository's YAML example fixtures are the machine-validated records. The template validator only checks presence of documented paths and enum markers; it does not parse filled Markdown, validate data types, or prove semantic equivalence.
+
+## Remaining work
+
+1. Obtain independent review of the conversational behavioral cases; self-evaluated PASS results must not be represented as independent QA.
+2. Keep schema-example validation and template marker checks distinct in future audit reports.
+3. Do not publish a formal central baseline release until the remaining review and owner approval are complete.
 
 ## Audit conclusion
 
-The repository's static integrity checks and registered schema examples pass. The conversational regression found one project-initialization template defect, and the broader template/schema review found two additional documentation-alignment defects. The integration audit therefore remains **IN PROGRESS** pending review and merge of the template corrections, rerun of affected cases, and independent review of the behavioral scenarios.
+The repository integrity checks, seven registered schema examples, and template marker smoke-check pass on `ad81723f8f3c5746ea35ff999306bef4dd910ec7`. The original Case 6 omission has been corrected and the scenario rerun. The integration audit remains **IN PROGRESS** because independent behavioral review and formal baseline approval are outstanding.

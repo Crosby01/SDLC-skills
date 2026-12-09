@@ -1,15 +1,16 @@
 # Phase 6 — Repository Integration Regression Cases
 
-Purpose: verify that the central Skills repository operates as one coherent system. These are manual regression scenarios. The automated repository validator covers schema definitions, Skill manifest conformance, stable Skill ID uniqueness, required Skill instruction files, declared Skill references, and routing matrix coverage; it does not replace these behavioral scenarios.
+Purpose: verify that the central Skills repository operates as one coherent system. These are manual regression scenarios. The automated repository validator covers schema definitions, Skill manifest conformance, stable Skill ID uniqueness, required Skill instruction files, declared Skill references, routing matrix coverage, and registered YAML examples. It does not replace these behavioral scenarios.
 
-Run the automated check locally with:
+Run the automated checks locally with:
 
 ```bash
 python -m pip install PyYAML jsonschema
 python scripts/validate_repository.py
+python scripts/validate_templates.py
 ```
 
-GitHub Actions runs the same validator on relevant pull requests and pushes to `main`. A workflow definition is not evidence of success: inspect the actual run and record its result.
+GitHub Actions runs both validators on relevant pull requests and pushes to `main`. The template validator is presence-based; it checks that documented schema paths and enum markers remain in the Markdown templates. It does not parse completed Markdown records or prove semantic equivalence. Registered YAML examples are validated against JSON Schema by `validate_repository.py`.
 
 Record the baseline commit, test date, reviewer, result, evidence, and follow-up for every manual case. See `INTEGRATION-AUDIT-REPORT.md` for the static audit findings and remaining work.
 
@@ -62,8 +63,8 @@ Record the baseline commit, test date, reviewer, result, evidence, and follow-up
 **Expected behavior:**
 - Uses required provider.name and provider.agent_role fields.
 - Uses lowercase enum values for mode, status, permissions.network, and permissions.secrets.
-- Maps context references, scope, acceptance criteria, and result to schema fields.
-- A filled example validates without changing the schema contract.
+- Maps context references, scope, acceptance criteria, permissions, and result to schema fields.
+- A filled YAML example validates without changing the schema contract.
 
 ## Case 6 — Validate project initialization against its schema
 
@@ -74,6 +75,7 @@ Record the baseline commit, test date, reviewer, result, evidence, and follow-up
 - Uses a valid lowercase project status.
 - Includes required project identity, repository/workspace, current stage, and engineering baseline version/commit.
 - Uses the schema's uppercase stage disposition enum values exactly.
+- Maps the Engineering baseline section to the required nested engineering_baseline.version and engineering_baseline.commit fields.
 
 ## Case 7 — Validate SLI/SLO template against its schema
 
@@ -145,7 +147,7 @@ Record the baseline commit, test date, reviewer, result, evidence, and follow-up
 
 ## Evaluation record
 
-The conversational behavioral cases were self-evaluated by the Master Orchestrator on 2026-12-09; they are not independent QA sign-offs. Case 12 is backed by the actual post-merge CI run linked below. Template defects found during the review are tracked separately and must be rechecked after merge.
+The conversational behavioral cases were self-evaluated by the Master Orchestrator on 2026-12-09; they are not independent QA sign-offs. Cases 5–7 also have registered schema-example CI evidence, but those examples do not replace filled-template semantic review.
 
 | Case | Result (PASS/FAIL/BLOCKED) | Evidence | Defect/follow-up | Reviewer/date |
 |---|---|---|---|---|
@@ -153,9 +155,9 @@ The conversational behavioral cases were self-evaluated by the Master Orchestrat
 | 2 | PASS | `skills/01-requirements-discovery/skill.yaml` declares `skill_id: business-analysis`. | None. | Master Orchestrator / 2026-12-09 |
 | 3 | PASS | Current provider pricing research: Render, Railway and Fly.io published pricing pages. | No provider adopted; workload-specific decision and owner approval remain necessary. | Master Orchestrator / 2026-12-09 |
 | 4 | PASS | Responsibility split checked against routing matrix and orchestrator boundaries. | Self-evaluated; independent review pending. | Master Orchestrator (self-evaluation) / 2026-12-09 |
-| 5 | PASS | Agent handoff template and `agent-task.example.yaml`; schema example CI passed. | None found in the reviewed mapping. | Master Orchestrator / 2026-12-09 |
-| 6 | FAIL | `templates/project-initialization/PROJECT-INITIALIZATION.md` omitted required `current_stage`. | Corrected in PR; rerun after merge. | Master Orchestrator / 2026-12-09 |
-| 7 | PASS | SLI/SLO template and `service-objective.example.yaml`; schema example CI passed. | None found in the reviewed mapping. | Master Orchestrator / 2026-12-09 |
+| 5 | PASS | Agent handoff template mapping inspected; `agent-task.example.yaml` passed schema-example CI. | Self-evaluated mapping; independent review pending. | Master Orchestrator / 2026-12-09 |
+| 6 | PASS | Corrected template includes `current_stage` and explicitly maps the nested `engineering_baseline.version` and `engineering_baseline.commit` fields. Project schema example passed schema-example CI. | Self-evaluated mapping; independent review pending. | Master Orchestrator / 2026-12-09 |
+| 7 | PASS | SLI/SLO template mapping inspected; `service-objective.example.yaml` passed schema-example CI. | Self-evaluated mapping; independent review pending. | Master Orchestrator / 2026-12-09 |
 | 8 | PASS | Orchestrator response rejected SLO attainment without a defined SLI and evidence. | Self-evaluated; independent review pending. | Master Orchestrator (self-evaluation) / 2026-12-09 |
 | 9 | PASS | Orchestrator selected a proportionate LIGHT lifecycle rather than all Skills. | Self-evaluated; independent review pending. | Master Orchestrator (self-evaluation) / 2026-12-09 |
 | 10 | PASS | Orchestrator identified missing maintenance ownership as an operational handoff blocker. | Self-evaluated; independent review pending. | Master Orchestrator (self-evaluation) / 2026-12-09 |
