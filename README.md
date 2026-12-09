@@ -8,6 +8,7 @@ A reusable, evidence-driven engineering playbook and orchestration specification
 - `ENGINEERING-STANDARDS.md` — reusable engineering defaults and exception policy.
 - `QUALITY-GATES.md` — evidence-based quality gate policy.
 - `schemas/` — machine-readable contracts for projects, gates, skills, agent tasks, architecture decisions, gate runs, and service objectives.
+- `orchestrator/skill-routing/SKILL-ROUTING-MATRIX.md` — lifecycle-to-Skill routing, collaboration boundaries, and evidence handoffs.
 - `skills/` — specialist procedures and supporting references.
 - `templates/` — repeatable project, design, research, decision, testing, security, release, observability, and maintenance artifacts.
 - `project-registry/` — central index of product workspaces and repositories.
@@ -49,12 +50,14 @@ These functions collaborate iteratively. Operational signals, incidents, custome
 
 ## How to use a skill
 
-1. Read its `SKILL.md`.
-2. Read only the supporting references needed for the current task.
-3. Confirm inputs, dependencies, and project tier.
-4. Follow its procedure and create the listed artifacts in the product repository.
-5. Evaluate its quality checks and record evidence.
-6. Keep recommendations, decisions, findings, and approvals distinguishable.
+1. Consult the Skill Routing Matrix to identify the likely lead and supporting Skills.
+2. Read the selected Skill's `SKILL.md` for its procedure, boundaries, quality checks, and safety rules.
+3. Read its `skill.yaml` for machine-readable triggers, inputs, outputs, tools, references, and limitations.
+4. Read only the supporting references needed for the current task.
+5. Confirm inputs, dependencies, project tier, and required approvals.
+6. Follow the procedure and create the listed artifacts in the product repository.
+7. Evaluate its quality checks and record evidence.
+8. Keep recommendations, decisions, findings, and approvals distinguishable.
 
 A skill is a versioned playbook. It does not automatically execute as an autonomous agent. The orchestrator must invoke it, and any external agent or tool must be explicitly connected and authorized.
 

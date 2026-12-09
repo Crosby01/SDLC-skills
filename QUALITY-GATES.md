@@ -58,6 +58,11 @@ Adapt these to the project:
 10. Release readiness: deployment plan, migration/rollback, configuration, and approvals.
 11. Operational readiness: health checks, logs/metrics/alerts, runbooks, recovery, and ownership as applicable.
 12. Completion: documentation, known issues, handover, and retrospective.
+13. Performance and reliability readiness: representative workload evidence, bottleneck/capacity findings, health signals, and approved service objectives where applicable.
+14. Ongoing lifecycle health: named maintainer, dependency/platform support inventory, open maintenance/security risks, incident actions, and review date.
+15. Retirement/decommissioning readiness: owner approval, consumer/dependency checks, data export/retention/deletion authority, credential revocation, and verified shutdown plan.
+
+Operational and lifecycle gates may recur after release; they are not one-time launch checks. A service objective must have an explicit SLI definition, measurement source, evaluation window, owner, target type, and approval state. A missing or unapproved target must be reported as such, not silently converted into a default SLO. Maintenance and retirement gates must identify the accountable owner and any data, contractual, security, or operational approval still required.
 
 ## 6. Human review and waivers
 

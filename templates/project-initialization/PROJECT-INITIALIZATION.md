@@ -9,7 +9,7 @@ Create this package in each product repository before substantial implementation
 - Product workspace:
 - Owner:
 - Created:
-- Initial status:
+- Initial status: proposed / active / paused / blocked / completed / archived
 
 ## 2. Product brief
 - Problem:
@@ -53,7 +53,7 @@ Create this package in each product repository before substantial implementation
 - Decisions requiring owner approval:
 
 ## 6. Classification and lifecycle
-- Tier: LIGHT / STANDARD / FULL
+- Tier: light / standard / full
 - Risk rationale:
 - Data sensitivity:
 - Applicable lifecycle stages:
@@ -75,6 +75,7 @@ Create this package in each product repository before substantial implementation
 | DevOps and Release | | | |
 | Observability and Performance | | | |
 | Maintenance and Improvement | | | |
+| Retrospective and controlled learning | | | |
 
 ## 7. Engineering baseline
 - Skills release/version:
@@ -113,7 +114,7 @@ Create this package in each product repository before substantial implementation
 ## 11. Initialization checklist
 
 1. Confirm product brief and owner.
-2. Select LIGHT, STANDARD, or FULL tier with rationale.
+2. Select `light`, `standard`, or `full` tier with rationale. These lowercase values are the serialized values required by `schemas/project.schema.yaml`.
 3. Complete a Business Analysis discovery pass and identify unresolved questions.
 4. Run Project Intelligence research for decisions that need evidence.
 5. Establish product direction, outcome, and initial scope.
