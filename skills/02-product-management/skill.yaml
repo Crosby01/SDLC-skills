@@ -1,0 +1,53 @@
+skill_id: product-management
+name: Product Management
+version: 0.1.0
+purpose: Translate validated needs and business goals into product strategy, measurable outcomes, priorities, roadmap, discovery, and lifecycle decisions.
+triggers:
+  - New product direction or strategy
+  - MVP, release scope, or roadmap decisions
+  - Competing feature or initiative priorities
+  - Product discovery and assumption validation
+  - Launch, adoption, growth, maintenance, or sunset planning
+  - Material change in business goals, user evidence, or constraints
+inputs:
+  - BA problem statement, stakeholders, workflows, requirements, and acceptance criteria
+  - Project intelligence findings and research limitations
+  - Business goals, product stage, team capacity, and constraints
+  - User feedback, product usage, and operational metrics where available
+outputs:
+  - Product vision and strategy brief
+  - Outcome and guardrail metric definitions
+  - Prioritized product opportunities and initiatives
+  - MVP and scope decisions
+  - Outcome-oriented roadmap
+  - Discovery/validation plan
+  - Feature briefs and launch/lifecycle decisions
+procedure:
+  - Establish product context and current stage
+  - Define vision, target segments, value proposition, and non-goals
+  - Define measurable outcomes and guardrails
+  - Identify opportunities from user/business evidence
+  - Prioritize transparently and record trade-offs
+  - Define MVP and roadmap
+  - Plan discovery experiments for risky assumptions
+  - Coordinate approved initiatives into delivery
+  - Review outcomes and adapt product direction
+quality_checks:
+  - Strategy is consistent with validated needs and evidence
+  - Product-level priorities and trade-offs are explicit
+  - Metrics have definitions, sources, owners, and limitations
+  - Roadmap expresses outcomes, dependencies, and uncertainty
+  - Experiments can inform a decision
+  - Product decisions have appropriate approval
+tools:
+  - Product workspace and repository
+  - Roadmap and strategy templates
+  - Analytics and user research tools when authorized
+references:
+  - references/product-strategy-and-outcomes.md
+  - references/prioritization-and-roadmapping.md
+  - references/product-discovery-and-lifecycle.md
+limitations:
+  - Does not replace Business Analysis or approve technical architecture
+  - Does not invent market validation or metric baselines
+  - Does not authorize spend, vendor commitments, or high-risk production actions

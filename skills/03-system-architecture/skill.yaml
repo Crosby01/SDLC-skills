@@ -1,0 +1,55 @@
+skill_id: system-architecture
+name: System Architecture
+version: 0.1.0
+purpose: Translate approved requirements and quality attributes into a coherent, secure, operable, and evolvable system design.
+triggers:
+  - New product, system, or major subsystem design
+  - Material change to architecture, scale, integrations, or data ownership
+  - Selection of major technology or deployment patterns
+  - Reliability, security, performance, cost, or maintainability concern
+  - Architecture review following incidents or major requirements change
+inputs:
+  - Approved or provisional requirements and acceptance criteria
+  - Product strategy, project tier, and risk classification
+  - Quality attributes and operational constraints
+  - Data classification, integration needs, and existing system context
+  - Project Intelligence findings and approved technology choices
+outputs:
+  - Architecture drivers and assumptions
+  - System context, boundaries, and component views
+  - Data ownership and integration design
+  - Security/trust-boundary considerations
+  - Runtime and operational architecture
+  - ADRs and architecture trade-off records
+  - Validation plan, risks, and open questions
+procedure:
+  - Establish architecture drivers and quality attribute scenarios
+  - Define system context and boundaries
+  - Evaluate proportionate architectural approaches
+  - Define components and responsibilities
+  - Design data, API, and event boundaries
+  - Address security, privacy, and trust boundaries
+  - Define runtime, operations, recovery, and cost drivers
+  - Record significant choices in ADRs
+  - Validate design against requirements and risks
+  - Support implementation and architecture evolution
+quality_checks:
+  - Design traces to requirements and constraints
+  - Boundaries, responsibilities, and interfaces are explicit
+  - Data ownership, consistency, and lifecycle are covered
+  - Security and failure boundaries are addressed
+  - Complexity is justified by project drivers
+  - Significant decisions and trade-offs are recorded
+  - Unknowns and validation evidence are explicit
+tools:
+  - Architecture diagrams and documentation
+  - ADRs and decision records
+  - Technical prototypes and validation tooling where justified
+references:
+  - references/architecture-design-method.md
+  - references/quality-attributes-and-tradeoffs.md
+  - references/architecture-security-and-operations.md
+limitations:
+  - Does not define product strategy or approve business requirements
+  - Does not claim implementation, benchmarks, or reviews without evidence
+  - Does not authorize spending, vendor contracts, or production changes
