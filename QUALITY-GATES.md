@@ -1,69 +1,135 @@
 # Quality Gate Policy
 
 Version: 0.1.0  
-Status: Initial specification
+Status: Initial specification; reconciled draft
 
 ## 1. Purpose
 
-Quality gates prevent stage transitions from being based on confidence or narrative alone. A gate evaluates acceptance criteria and evidence. The orchestrator reports the result; it does not fabricate evidence.
+Quality gates are evidence-based decision points. They prevent the orchestrator from treating incomplete or unverified work as complete. Gate depth is selected by project tier and risk.
 
-## 2. Results
+## 2. Outcomes
 
-| Result | Meaning | Transition |
-|---|---|---|
-| PASS | All required checks pass and evidence is recorded | May proceed, subject to approvals |
-| REWORK | A required check fails or deliverable is incomplete | Return to responsible stage |
-| BLOCKED | Evidence, access, environment, or decision is unavailable | Resolve blocker; do not mark PASS |
+- **PASS:** every required check passed and evidence is current, accessible, and relevant to the evaluated commit/artifact.
+- **REWORK:** one or more required checks failed and can be addressed.
+- **BLOCKED:** a required decision, permission, dependency, environment, or external input is unavailable.
 
-Optional checks may warn without failing a gate, but their status must remain visible.
+Optional checks may be skipped only when the gate definition permits it. Their status must remain visible. Required checks cannot be waived by the agent performing the work.
 
-## 3. Gate definition
+## 3. Gate definition requirements
 
-Each gate should define:
-- Stable gate ID and applicable lifecycle stage/tier
-- Required deliverables and acceptance criteria
-- Executable commands or evidence references
-- Pass/fail conditions
-- Responsible owner and reviewer
-- Waiver policy and approval record
-- Result, timestamp, commit SHA, and evidence location
+Every gate should define:
+- Stable gate ID, version, name, stage, and applicable tiers.
+- Preconditions and scope.
+- Required and optional checks.
+- Check method: command, test, evidence file, human review, or external system.
+- Explicit pass condition and expected evidence.
+- Evidence freshness, commit/artifact, and environment where relevant.
+- Timeout and safe execution constraints for commands.
+- Failure handling and responsible role.
+- Any required owner approval or waiver policy.
 
-See `schemas/gate.schema.yaml` for the initial structure.
+Commands must be safe, bounded, and appropriate to the repository. Never execute destructive or production-impacting commands without explicit authorization.
+
+See `schemas/gate.schema.yaml` for the gate definition contract.
 
 ## 4. Evidence rules
 
-Acceptable evidence includes test reports, CI run links, command exit codes, static-analysis reports, security scan results, screenshots, recordings, API specifications, deployment health checks, and signed human review records.
+- Capture command, exit code, timestamp, environment, and relevant output for executable checks.
+- Link test reports, screenshots, review records, scan reports, API specifications, deployment checks, or other evidence.
+- Evidence must identify the commit SHA or artifact version it evaluates.
+- Do not infer a pass from a code review, a claim in chat, or the existence of a test file.
+- Re-run checks after relevant changes.
+- Mark unavailable evidence as BLOCKED, not PASS.
+- Distinguish test coverage from correctness; coverage alone is not a quality verdict.
+- Distinguish agent self-reported results from independently collected or verified evidence.
 
-Evidence must identify the commit or artifact it evaluates. A result from an earlier commit must not be used to certify a later change without justification.
+## 5. Typical gate families
 
-## 5. Human review
+Adapt these to the project:
+1. Intake readiness: problem, users, goals, scope, constraints, and tier.
+2. Requirements readiness: traceable requirements and testable acceptance criteria.
+3. Research readiness: current sources, alternatives, trade-offs, and proposed decisions.
+4. Product readiness: strategy, outcomes, MVP/scope, metrics, and owner decision.
+5. Architecture readiness: context, key decisions, data/security concerns, operational design.
+6. UX/UI readiness: user journeys, responsive states, accessibility considerations, and design review evidence.
+7. Implementation readiness: agreed plan, interfaces, dependencies, and branch/repository setup.
+8. Backend/frontend verification: builds, tests, lint/static analysis, API/contract checks.
+9. Security readiness: threat/risk review, dependency and secret scanning, authorization checks as applicable.
+10. Release readiness: deployment plan, migration/rollback, configuration, and approvals.
+11. Operational readiness: health checks, logs/metrics/alerts, runbooks, recovery, and ownership as applicable.
+12. Completion: documentation, known issues, handover, and retrospective.
+
+## 6. Human review and waivers
 
 Human review is required when:
-- A criterion depends on product judgment or visual quality.
-- A risk waiver is requested.
-- A gate is to be overridden.
-- A production-impacting decision is involved.
+- A requirement or design decision is materially ambiguous.
+- Product direction, material cost, vendor, licence, data handling, or risk changes.
+- A subjective outcome cannot be reliably evaluated by an automated check.
+- A risk waiver or gate override is requested.
+- The approval policy in `ORCHESTRATOR.md` requires owner authorization.
 
-A waiver must not be silently treated as a pass. Record it as an approved exception with scope, rationale, approver, and expiry.
+A reviewer must record the scope reviewed, result, issues, evidence, and date. A reviewer should not approve their own unverified claim as evidence.
 
-## 6. Typical gate families
+A waiver must not be silently treated as a PASS. Record it as an approved exception with scope, rationale, risks, compensating controls, approver, and expiry/review condition. A waiver cannot bypass a legal, contractual, or safety obligation.
 
-- Discovery completeness
-- Requirements and acceptance criteria
-- Architecture/design review
-- UX/UI review
-- Backend/frontend implementation verification
-- Integration and end-to-end verification
-- Security/privacy review
-- Release readiness
-- Production health and operational readiness
+## 7. Gate run record
 
-Not every project needs every gate at the same depth. The project tier and risk assessment determine applicability.
+Store each run under the product repository's `quality/evidence/` area. Record:
+- `gate_id` and `gate_version`.
+- `project_id` and evaluated `commit_sha` or artifact version.
+- Result and timestamp.
+- Environment and execution context.
+- Each check's expected and actual outcome.
+- Command, exit code, and relevant output for executable checks.
+- Evidence paths/URLs.
+- Skipped checks and approved rationale.
+- Blockers, defects, and remediation owner.
+- Reviewer/approver where applicable.
 
-## 7. Integrity
+Use `templates/quality-gates/GATE-RUN-RECORD.md` and the schema in `schemas/gate-run.schema.yaml`.
+
+## 8. Example executable gate
+
+The following is illustrative, not a universal Maven requirement. Use the project's actual build tool and API documentation approach.
+
+```yaml
+gate_id: backend-verification
+gate_version: 1
+stage: implementation
+tiers: [standard, full]
+preconditions:
+  - Dependencies are installed.
+  - Required test services are available.
+checks:
+  - id: unit-and-integration-tests
+    required: true
+    method: command
+    command: ./mvnw test
+    pass_condition: exit_code == 0
+    evidence: quality/evidence/backend-tests/
+    timeout_seconds: 600
+  - id: package-verification
+    required: true
+    method: command
+    command: ./mvnw verify
+    pass_condition: exit_code == 0
+    evidence: quality/evidence/build/
+    timeout_seconds: 900
+  - id: api-contract
+    required: true
+    method: evidence_file
+    evidence: docs/api/openapi.yaml
+    pass_condition: file_exists
+result:
+  allowed_values: [PASS, REWORK, BLOCKED]
+  evidence_required: true
+```
+
+## 9. Gate integrity
 
 - Never infer a successful command from code inspection alone.
-- Never mark a missing check as passed.
+- Never mark a missing required check as passed.
 - Preserve raw or machine-readable reports when practical.
-- Distinguish agent self-report from independently verified evidence.
-- Re-run relevant checks after changes.
+- Re-run checks after relevant changes.
+- Record approved exceptions without disguising them as ordinary passes.
+- Do not move to the next dependent stage while a required gate is REWORK or BLOCKED unless the orchestrator records a permitted alternative path and owner approval.

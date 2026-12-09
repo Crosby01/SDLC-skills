@@ -1,26 +1,54 @@
 $schema: "https://json-schema.org/draft/2020-12/schema"
-title: SDLC Quality Gate
+title: SDLC Quality Gate Definition
 type: object
-required: [gate_id, stage, tiers, checks, result]
+required: [gate_id, gate_version, stage, tiers, checks, result]
 properties:
-  gate_id: { type: string }
-  stage: { type: string }
+  gate_id:
+    type: string
+    minLength: 1
+  gate_version:
+    type: integer
+    minimum: 1
+  name:
+    type: string
+  stage:
+    type: string
+    minLength: 1
   tiers:
     type: array
-    items: { enum: [light, standard, full] }
+    minItems: 1
+    uniqueItems: true
+    items:
+      enum: [light, standard, full]
+  scope:
+    type: string
+  preconditions:
+    type: array
+    items: { type: string }
   checks:
     type: array
+    minItems: 1
     items:
       type: object
-      required: [id, required, pass_condition]
+      required: [id, required, method, pass_condition]
       properties:
-        id: { type: string }
+        id: { type: string, minLength: 1 }
         description: { type: string }
         required: { type: boolean }
+        method:
+          enum: [command, test, evidence_file, human_review, external_check]
         command: { type: string }
         evidence: { type: string }
-        pass_condition: { type: string }
+        pass_condition: { type: string, minLength: 1 }
         timeout_seconds: { type: integer, minimum: 1 }
+        notes: { type: string }
+      allOf:
+        - if:
+            properties:
+              method: { const: command }
+            required: [method]
+          then:
+            required: [command]
       additionalProperties: false
   result:
     type: object
@@ -28,6 +56,12 @@ properties:
     properties:
       allowed_values:
         type: array
+        minItems: 1
         items: { enum: [PASS, REWORK, BLOCKED] }
       evidence_required: { type: boolean, default: true }
+    additionalProperties: false
+  owner: { type: string }
+  reviewer: { type: string }
+  approval_required: { type: boolean, default: false }
+  waiver_policy: { type: string }
 additionalProperties: false

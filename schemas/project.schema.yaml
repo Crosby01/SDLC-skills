@@ -8,7 +8,8 @@ properties:
     pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
   name: { type: string, minLength: 1 }
   repository: { type: string, description: "GitHub owner/repository" }
-  workspace: { type: string, description: "Product ChatGPT Project or equivalent workspace" }
+  workspace: { type: string, description: "Product ChatGPT Project or equivalent workspace reference" }
+  owner: { type: string }
   tier: { enum: [light, standard, full] }
   status: { enum: [proposed, active, paused, blocked, completed, archived] }
   current_stage: { type: string }
@@ -18,13 +19,32 @@ properties:
     properties:
       version: { type: string }
       commit: { type: string, minLength: 7 }
+    additionalProperties: false
+  stage_dispositions:
+    type: array
+    items:
+      type: object
+      required: [stage, disposition, rationale]
+      properties:
+        stage: { type: string }
+        disposition: { enum: [REQUIRED, ADAPTED, NOT_APPLICABLE, DEFERRED] }
+        rationale: { type: string }
+        revisit_condition: { type: string }
+        approved_by: { type: string }
+      additionalProperties: false
   quality:
     type: object
     properties:
       latest_gate: { type: string }
-      result: { enum: [pass, rework, blocked] }
+      result: { enum: [PASS, REWORK, BLOCKED] }
       evidence: { type: array, items: { type: string } }
+      evaluated_commit: { type: string }
+      evaluated_at: { type: string, format: date-time }
+    additionalProperties: false
   blockers: { type: array, items: { type: string } }
+  risks: { type: array, items: { type: string } }
   approvals: { type: array, items: { type: string } }
+  next_action: { type: string }
+  created_at: { type: string, format: date }
   updated_at: { type: string, format: date }
 additionalProperties: false
