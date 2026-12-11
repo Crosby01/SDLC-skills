@@ -5,6 +5,8 @@ from pathlib import Path
 import yaml
 from jsonschema import Draft202012Validator, FormatChecker
 
+from scripts.validate_project_governance import validate_project
+
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = yaml.safe_load((ROOT / "schemas/project.schema.yaml").read_text(encoding="utf-8"))
 EXAMPLE = yaml.safe_load((ROOT / "evaluations/schema-examples/project.example.yaml").read_text(encoding="utf-8"))
@@ -76,6 +78,18 @@ class ProjectGovernanceSchemaTests(unittest.TestCase):
         record = copy.deepcopy(EXAMPLE)
         record["engineering_baseline"]["commit"] = "not-a-sha"
         self.assertTrue(self.errors(record))
+
+    def test_duplicate_control_ids_fail(self):
+        record = copy.deepcopy(EXAMPLE)
+        record["minimum_controls"].append(copy.deepcopy(record["minimum_controls"][0]))
+        errors = validate_project(record, VALIDATOR, "fixture")
+        self.assertTrue(any("duplicate control_id" in error for error in errors))
+
+    def test_overall_pass_is_rejected_when_a_minimum_control_is_blocked(self):
+        record = copy.deepcopy(EXAMPLE)
+        record["quality"]["result"] = "PASS"
+        errors = validate_project(record, VALIDATOR, "fixture")
+        self.assertTrue(any("cannot be PASS" in error for error in errors))
 
 
 if __name__ == "__main__":
