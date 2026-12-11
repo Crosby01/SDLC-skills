@@ -14,12 +14,6 @@ SCHEMA_PATH = ROOT / "schemas" / "project.schema.yaml"
 EXAMPLE_PATH = ROOT / "evaluations" / "schema-examples" / "project.example.yaml"
 PROJECTS_DIR = ROOT / "project-registry" / "projects"
 
-REQUIRED_CONTROLS = {
-    "version_control", "automated_tests", "secret_hygiene", "input_validation",
-    "conditional_authorization", "conditional_data_recovery", "setup_documentation",
-}
-
-
 def validate_project(record: object, validator: Draft202012Validator, label: str) -> list[str]:
     errors: list[str] = []
     if not isinstance(record, dict):
