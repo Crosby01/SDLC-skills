@@ -45,7 +45,7 @@ properties:
     additionalProperties: false
   user_impact:
     type: object
-    required: [assessment, communications_required]
+    required: [assessment, communications_required, contractual_review]
     properties:
       assessment: { type: string, minLength: 1 }
       communications_required: { type: boolean }
@@ -63,6 +63,8 @@ properties:
       evidence: { type: array, items: { type: string } }
       retention_review: { enum: [not_assessed, completed, blocked] }
       legal_hold: { enum: [not_assessed, cleared, active, not_applicable] }
+      disposition_approved_by: { type: string }
+      disposition_approved_at: { type: string, format: date-time }
       deletion_approved_by: { type: string }
       deletion_approved_at: { type: string, format: date-time }
     additionalProperties: false
@@ -141,6 +143,12 @@ allOf:
           properties: { decision: { const: approved } }
         dependencies:
           properties: { inventory_status: { const: completed } }
+        credentials:
+          properties: { inventory_status: { const: completed } }
+        data:
+          properties:
+            retention_review: { const: completed }
+            legal_hold: { enum: [cleared, active, not_applicable] }
   - if:
       properties: { status: { const: completed } }
       required: [status]
@@ -165,13 +173,41 @@ allOf:
   - if:
       properties:
         data:
+          properties: { disposition: { enum: [archive, export, migrate, delete] } }
+      required: [data]
+    then:
+      properties:
+        data:
+          required: [data_owner, disposition_approved_by, disposition_approved_at]
+  - if:
+      properties:
+        data:
           properties: { disposition: { const: delete } }
       required: [data]
     then:
       properties:
         data:
-          required: [data_owner, deletion_approved_by, deletion_approved_at]
+          required: [data_owner, disposition_approved_by, disposition_approved_at, deletion_approved_by, deletion_approved_at]
           properties: { legal_hold: { const: cleared } }
+  - if:
+      properties:
+        data:
+          properties: { persistent_data: { const: true } }
+      required: [data]
+    then:
+      required: [backup_restore]
+      properties:
+        backup_restore:
+          properties: { required: { const: true } }
+  - if:
+      properties:
+        user_impact:
+          properties: { communications_required: { const: true } }
+      required: [user_impact]
+    then:
+      properties:
+        user_impact:
+          required: [communication_owner]
   - if:
       properties:
         infrastructure:

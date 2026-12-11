@@ -62,14 +62,19 @@ def validate_retirement_record(instance: object) -> list[str]:
     if status in {"approved", "in_progress", "completed"}:
         if approval.get("decision") != "approved":
             errors.append("approved, in_progress, and completed retirement requires explicit owner approval.")
+        if approval.get("approved_by") != instance.get("owner"):
+            errors.append("retirement approval must be recorded against the accountable project owner.")
         if approval.get("approved_by") == instance.get("requested_by"):
             errors.append("retirement requester cannot approve their own retirement request.")
         if instance.get("dependencies", {}).get("inventory_status") != "completed":
             errors.append("retirement cannot be approved before dependency inventory is completed.")
     data = instance.get("data", {})
+    if data.get("disposition") in {"archive", "export", "migrate", "delete"}:
+        if not data.get("data_owner") or not data.get("disposition_approved_by") or not data.get("disposition_approved_at"):
+            errors.append("data archive/export/migration/deletion requires explicit data-owner approval and timestamp.")
     if data.get("disposition") == "delete":
-        if not data.get("data_owner") or not data.get("deletion_approved_by") or not data.get("deletion_approved_at"):
-            errors.append("data deletion requires explicit data-owner identity and approval timestamp.")
+        if not data.get("deletion_approved_by") or not data.get("deletion_approved_at"):
+            errors.append("data deletion requires a specific deletion approval and timestamp.")
         if data.get("legal_hold") != "cleared":
             errors.append("data deletion is blocked until legal hold is confirmed cleared.")
     backup = instance.get("backup_restore", {})
@@ -80,6 +85,8 @@ def validate_retirement_record(instance: object) -> list[str]:
     if infrastructure.get("deprovision_required") and not infrastructure.get("approval"):
         errors.append("infrastructure deprovisioning requires explicit approval.")
     if status == "completed":
+        if not instance.get("verification", {}).get("evidence"):
+            errors.append("retirement completion requires shutdown verification evidence.")
         if instance.get("verification", {}).get("shutdown_status") != "verified":
             errors.append("retirement cannot be completed without verified shutdown.")
         if instance.get("credentials", {}).get("revocation_status") not in {"completed", "not_applicable"}:
