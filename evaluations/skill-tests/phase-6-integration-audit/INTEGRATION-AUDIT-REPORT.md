@@ -9,6 +9,7 @@ Audit the central repository after the 12-Skill catalogue was assembled. This re
 - Repository: `Crosby01/SDLC-skills`
 - Audited branch: `main`
 - Audited commit: `ad81723f8f3c5746ea35ff999306bef4dd910ec7`
+- Snapshot type: Historical audit snapshot. Later corrective commits are tracked in the current changelog and pull-request history; this report's original CI evidence must not be represented as validation of later commits.
 - Audit date: 2026-12-09
 
 ## Static and automated findings

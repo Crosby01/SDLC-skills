@@ -1,7 +1,7 @@
 # Reusable Engineering Standards
 
-Version: 0.1.0  
-Status: Initial baseline; reconciled draft  
+Version: 0.1.0 (proposed)  
+Status: Pre-release draft; not yet an approved published baseline  
 Applies to: Projects unless an approved, documented exception exists
 
 These are reusable defaults, not substitutes for product requirements. Apply them proportionately to the project's tier and risk. Project-specific requirements may add constraints. A deviation must record its reason, impact, risk, compensating controls, approver, and review/expiry date.

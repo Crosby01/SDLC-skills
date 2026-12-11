@@ -4,6 +4,16 @@ All notable changes to this repository are recorded here.
 
 ## Unreleased
 
+### Baseline governance
+- Clarify that the historical 0.1.0 changelog heading is a draft milestone, not proof of a published, owner-approved release tag.
+- Record the exact commit SHA for any future approved baseline release in `BASELINE.md`; product projects must pin both the released version and full commit SHA.
+
+### Added
+- Add a separate SLO attainment evidence schema, example, and record template; distinguish objective approval from measured attainment.
+
+### Fixed
+- Require SLI event definitions and approval identity/timestamp before an objective can be approved or active.
+
 ### Fixed
 - Pin the RFC 3339 validator used by JSON Schema format checks and fail validation when a declared schema format has no registered checker.
 - Add malformed date-time regression tests and include top-level operating documents in the validation workflow's pull-request path filters.
