@@ -1,0 +1,185 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: Project Retirement and Decommissioning Record
+type: object
+required:
+  - retirement_id
+  - project_id
+  - repository
+  - requested_by
+  - owner
+  - status
+  - scope
+  - dependencies
+  - user_impact
+  - data
+  - credentials
+  - workloads
+  - infrastructure
+  - verification
+properties:
+  retirement_id: { type: string, pattern: "^RET-[0-9]{4,}$" }
+  project_id: { type: string, minLength: 1 }
+  repository: { type: string, minLength: 1 }
+  requested_by: { type: string, minLength: 1 }
+  owner: { type: string, minLength: 1 }
+  technical_lead: { type: string, minLength: 1 }
+  status: { enum: [draft, planned, approved, in_progress, blocked, completed, cancelled] }
+  created_at: { type: string, format: date-time }
+  target_shutdown_at: { type: string, format: date-time }
+  scope:
+    type: object
+    required: [systems, environments, excluded_items]
+    properties:
+      systems: { type: array, minItems: 1, items: { type: string, minLength: 1 } }
+      environments: { type: array, minItems: 1, items: { type: string, minLength: 1 } }
+      excluded_items: { type: array, items: { type: string } }
+    additionalProperties: false
+  dependencies:
+    type: object
+    required: [inventory_status, known_consumers, evidence]
+    properties:
+      inventory_status: { enum: [not_started, in_progress, completed] }
+      known_consumers: { type: array, items: { type: string } }
+      migration_or_notification_plan: { type: string }
+      evidence: { type: array, items: { type: string } }
+    additionalProperties: false
+  user_impact:
+    type: object
+    required: [assessment, communications_required]
+    properties:
+      assessment: { type: string, minLength: 1 }
+      communications_required: { type: boolean }
+      communication_owner: { type: string }
+      communication_evidence: { type: array, items: { type: string } }
+      contractual_review: { enum: [not_assessed, not_applicable, cleared, blocked] }
+    additionalProperties: false
+  data:
+    type: object
+    required: [persistent_data, disposition, retention_review, legal_hold]
+    properties:
+      persistent_data: { type: boolean }
+      disposition: { enum: [retain, archive, export, migrate, delete, none] }
+      data_owner: { type: string }
+      evidence: { type: array, items: { type: string } }
+      retention_review: { enum: [not_assessed, completed, blocked] }
+      legal_hold: { enum: [not_assessed, cleared, active, not_applicable] }
+      deletion_approved_by: { type: string }
+      deletion_approved_at: { type: string, format: date-time }
+    additionalProperties: false
+  backup_restore:
+    type: object
+    required: [required, plan, status]
+    properties:
+      required: { type: boolean }
+      plan: { type: string }
+      status: { enum: [not_required, planned, backed_up, restore_tested, failed] }
+      evidence: { type: array, items: { type: string } }
+    additionalProperties: false
+  credentials:
+    type: object
+    required: [inventory_status, revocation_plan, revocation_status]
+    properties:
+      inventory_status: { enum: [not_started, in_progress, completed] }
+      revocation_plan: { type: string, minLength: 1 }
+      revocation_status: { enum: [not_started, in_progress, completed, not_applicable] }
+      evidence: { type: array, items: { type: string } }
+    additionalProperties: false
+  workloads:
+    type: object
+    required: [scheduled_jobs, queues, webhooks, traffic]
+    properties:
+      scheduled_jobs: { enum: [not_assessed, stopped, not_applicable] }
+      queues: { enum: [not_assessed, drained, stopped, not_applicable] }
+      webhooks: { enum: [not_assessed, disabled, not_applicable] }
+      traffic: { enum: [not_assessed, redirected, disabled, not_applicable] }
+      evidence: { type: array, items: { type: string } }
+    additionalProperties: false
+  infrastructure:
+    type: object
+    required: [deprovision_required, deprovision_status]
+    properties:
+      deprovision_required: { type: boolean }
+      deprovision_status: { enum: [not_required, planned, approved, completed] }
+      recurring_services_review: { enum: [not_assessed, completed, not_applicable] }
+      approval:
+        type: object
+        required: [approved_by, approved_at]
+        properties:
+          approved_by: { type: string, minLength: 1 }
+          approved_at: { type: string, format: date-time }
+        additionalProperties: false
+      evidence: { type: array, items: { type: string } }
+    additionalProperties: false
+  verification:
+    type: object
+    required: [shutdown_status, residual_obligations, evidence]
+    properties:
+      shutdown_status: { enum: [not_started, in_progress, verified, failed] }
+      residual_obligations: { type: array, items: { type: string } }
+      evidence: { type: array, items: { type: string } }
+      verified_by: { type: string }
+      verified_at: { type: string, format: date-time }
+    additionalProperties: false
+  owner_approval:
+    type: object
+    required: [approved_by, approved_at, decision]
+    properties:
+      approved_by: { type: string, minLength: 1 }
+      approved_at: { type: string, format: date-time }
+      decision: { enum: [approved, rejected] }
+      evidence: { type: string, minLength: 1 }
+    additionalProperties: false
+  decision_notes: { type: string }
+allOf:
+  - if:
+      properties: { status: { enum: [approved, in_progress, completed] } }
+      required: [status]
+    then:
+      required: [owner_approval]
+      properties:
+        owner_approval:
+          properties: { decision: { const: approved } }
+        dependencies:
+          properties: { inventory_status: { const: completed } }
+  - if:
+      properties: { status: { const: completed } }
+      required: [status]
+    then:
+      properties:
+        data:
+          properties: { retention_review: { const: completed } }
+        credentials:
+          properties: { inventory_status: { const: completed }, revocation_status: { enum: [completed, not_applicable] } }
+        workloads:
+          properties:
+            scheduled_jobs: { enum: [stopped, not_applicable] }
+            queues: { enum: [drained, stopped, not_applicable] }
+            webhooks: { enum: [disabled, not_applicable] }
+            traffic: { enum: [redirected, disabled, not_applicable] }
+        verification:
+          properties:
+            shutdown_status: { const: verified }
+            verified_by: { type: string, minLength: 1 }
+            verified_at: { type: string, format: date-time }
+          required: [verified_by, verified_at]
+  - if:
+      properties:
+        data:
+          properties: { disposition: { const: delete } }
+      required: [data]
+    then:
+      properties:
+        data:
+          required: [data_owner, deletion_approved_by, deletion_approved_at]
+          properties: { legal_hold: { const: cleared } }
+  - if:
+      properties:
+        infrastructure:
+          properties: { deprovision_required: { const: true } }
+      required: [infrastructure]
+    then:
+      properties:
+        infrastructure:
+          required: [approval]
+          properties: { deprovision_status: { enum: [approved, completed] } }
+additionalProperties: false

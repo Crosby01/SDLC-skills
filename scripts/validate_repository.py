@@ -19,7 +19,7 @@ REQUIRED_EXAMPLES = {
     "project.example.yaml", "gate.example.yaml", "agent-task.example.yaml",
     "adr.example.yaml", "gate-run.example.yaml",
     "security-finding.example.yaml", "service-objective.example.yaml", "slo-attainment.example.yaml",
-    "skill-change-proposal.example.yaml",
+    "skill-change-proposal.example.yaml", "retirement.example.yaml",
 }
 
 
@@ -50,6 +50,41 @@ def validate_skill_change_proposal_approval(instance: object) -> str | None:
     if approver in {instance.get("proposed_by"), instance.get("implementation_by")}:
         return "approval.approved_by must be independent of proposed_by and implementation_by."
     return None
+
+
+def validate_retirement_record(instance: object) -> list[str]:
+    """Enforce retirement authorization and completion rules beyond JSON Schema."""
+    if not isinstance(instance, dict):
+        return ["retirement record must be a YAML mapping."]
+    errors: list[str] = []
+    status = instance.get("status")
+    approval = instance.get("owner_approval") or {}
+    if status in {"approved", "in_progress", "completed"}:
+        if approval.get("decision") != "approved":
+            errors.append("approved, in_progress, and completed retirement requires explicit owner approval.")
+        if approval.get("approved_by") == instance.get("requested_by"):
+            errors.append("retirement requester cannot approve their own retirement request.")
+        if instance.get("dependencies", {}).get("inventory_status") != "completed":
+            errors.append("retirement cannot be approved before dependency inventory is completed.")
+    data = instance.get("data", {})
+    if data.get("disposition") == "delete":
+        if not data.get("data_owner") or not data.get("deletion_approved_by") or not data.get("deletion_approved_at"):
+            errors.append("data deletion requires explicit data-owner identity and approval timestamp.")
+        if data.get("legal_hold") != "cleared":
+            errors.append("data deletion is blocked until legal hold is confirmed cleared.")
+    backup = instance.get("backup_restore", {})
+    if data.get("persistent_data") and backup.get("required") and status in {"in_progress", "completed"}:
+        if backup.get("status") != "restore_tested":
+            errors.append("persistent data retirement requires a successful restore test before execution.")
+    infrastructure = instance.get("infrastructure", {})
+    if infrastructure.get("deprovision_required") and not infrastructure.get("approval"):
+        errors.append("infrastructure deprovisioning requires explicit approval.")
+    if status == "completed":
+        if instance.get("verification", {}).get("shutdown_status") != "verified":
+            errors.append("retirement cannot be completed without verified shutdown.")
+        if instance.get("credentials", {}).get("revocation_status") not in {"completed", "not_applicable"}:
+            errors.append("retirement cannot be completed before credential revocation or approved not-applicable status.")
+    return errors
 
 
 def main() -> int:
@@ -165,6 +200,9 @@ def main() -> int:
                 approval_issue = validate_skill_change_proposal_approval(instance)
                 if approval_issue:
                     errors.append(f"{example_path.relative_to(ROOT)}: {approval_issue}")
+            if example_path.name == "retirement.example.yaml":
+                for retirement_issue in validate_retirement_record(instance):
+                    errors.append(f"{example_path.relative_to(ROOT)}: {retirement_issue}")
             validated_examples += 1
         except Exception as exc:
             errors.append(f"{example_path.relative_to(ROOT)}: invalid YAML or validation error: {exc}")

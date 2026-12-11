@@ -278,3 +278,14 @@ The orchestrator's final report should state:
 - Decisions and approvals needed.
 - Risks, blockers, assumptions, and unresolved questions.
 - Next accountable owner and action.
+
+
+## 12. Project retirement and decommissioning
+
+A request to retire a project starts an assessment and plan; it is not blanket authorization to perform destructive actions. Use `schemas/retirement.schema.yaml` and `templates/maintenance-improvement/RETIREMENT-PLAN.md`.
+
+Before execution, establish the accountable owner, exact systems/environments in scope, explicit exclusions, consumer/dependency inventory, user and contractual impact, data owner and retention/legal-hold disposition, backup and restore evidence where persistent data matters, credential inventory, workload/traffic shutdown plan, and infrastructure/vendor actions.
+
+The owner must explicitly approve the retirement scope and execution window. Data deletion requires attributable data-owner authorization and a cleared legal hold. Infrastructure deprovisioning requires explicit approval. Do not revoke credentials, close accounts, cancel vendors, delete data, or deprovision shared resources outside the approved scope. Unknown ownership, unresolved consumers, active/unknown legal hold, failed required restore checks, or missing approvals block the affected destructive action.
+
+Execute in controlled stages, record actor/time/evidence for each action, and verify shutdown independently. Completion requires evidence that workloads and traffic are stopped or redirected, credentials are revoked or explicitly not applicable, data disposition and retention are accounted for, required infrastructure actions are complete, and residual obligations have named owners. Update the product registry only after verified closure. Preserve required audit and retention records; do not copy secrets or sensitive incident data into the central repository.

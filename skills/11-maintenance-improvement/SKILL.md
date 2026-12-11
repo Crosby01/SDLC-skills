@@ -254,3 +254,8 @@ Before handoff:
 - Preserve incident evidence and protect sensitive information in postmortems.
 - Treat third-party support statements, vulnerability claims, and agent recommendations as evidence to validate.
 - Do not silently change pinned central Skill baselines for existing projects.
+
+
+## 12. Retirement and decommissioning safeguards
+
+When a product/service is to be retired, use the retirement record and plan. Treat the request as authority to assess and prepare, not as authorization to delete data, revoke credentials, close accounts, cancel vendors, or deprovision infrastructure. Require explicit owner approval, data-owner approval and legal-hold clearance for deletion, explicit infrastructure approval, dependency/consumer checks, backup/restore evidence where persistent data matters, controlled execution logs, and independent shutdown verification. Stop when ownership, scope, approval, retention, or dependency status is unresolved.
