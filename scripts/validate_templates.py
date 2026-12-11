@@ -56,8 +56,15 @@ CONTRACTS: dict[str, tuple[str, ...]] = {
         "`objective_id`", "`service`", "`owner`", "`status`", "`sli.name`",
         "`sli.definition`", "`sli.unit`", "`measurement_source`",
         "`evaluation_window`", "`target.target_type`", "`target.approved_at`",
-        "`exclusions[]`", "`limitations[]`", "higher_is_better",
+        "`exclusions[]`", "`limitations[]`", "`sli.good_event`", "`sli.total_event_population`", "`target.approved_by`", "proposed", "higher_is_better",
         "lower_is_better", "within_range", "contractual_sla", "regulatory_requirement",
+    ),
+    "templates/observability-performance/SLO-ATTAINMENT-RECORD.md": (
+        "`record_id`", "`objective_id`", "`objective_status_snapshot`",
+        "`evaluation_window_start`", "`evaluation_window_end`", "`evaluated_at`",
+        "`evaluator`", "`measurement_source`", "`measurement_query`",
+        "`good_events`", "`total_events`", "`measured_value`", "`target_value`",
+        "`result`", "`evidence_refs[]`", "insufficient_data", "met", "not_met",
     ),
     "templates/security-engineering/SECURITY-FINDING.md": (
         "`finding_id`", "`title`", "`reported_at`", "`affected_component`",
