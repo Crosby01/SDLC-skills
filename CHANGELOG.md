@@ -7,6 +7,8 @@ All notable changes to this repository are recorded here.
 ### Fixed
 - Pin the RFC 3339 validator used by JSON Schema format checks and fail validation when a declared schema format has no registered checker.
 - Add malformed date-time regression tests and include top-level operating documents in the validation workflow's pull-request path filters.
+- Align the agent-task schema, template, and orchestrator requirements for project/stage/priority identity, Skill/version, versioned inputs, approval, returned results, validation, and independent review.
+- Require passing orchestrator validation and independent acceptance review before an agent task can enter the accepted state.
 
 ### Integration
 - Added a lifecycle-to-Skill routing matrix with primary/supporting role boundaries and evidence handoffs for all 12 Skills.
@@ -15,6 +17,7 @@ All notable changes to this repository are recorded here.
 - Added Phase 6 manual integration regression cases.
 
 ### Added
+- Added positive and negative agent-task lifecycle schema tests covering dispatch approval, versioned inputs, blocked reasons, and acceptance evidence.
 - Observability & Performance skill for telemetry design, service indicators/objectives, alerting, incident diagnostics, performance analysis, capacity, and reliability improvement.
 - Maintenance & Continuous Improvement skill for lifecycle ownership, technical health, dependency/platform maintenance, incident learning, technical debt, and controlled improvement.
 - Observability, SLO, performance baseline, maintenance plan, incident review, and technical debt templates.

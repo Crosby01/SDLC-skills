@@ -1,15 +1,30 @@
 task_id: sample-commerce-api-review
+project_id: sample-commerce
+stage: implementation
+priority: normal
 provider:
   name: claude-code
   model: example-model-version
   agent_role: backend-reviewer
+assigned_to: claude-code-backend-review
+requested_by: project-owner
 mode: manual
 repository: example-org/sample-commerce
 base_branch: main
 working_branch: review/api-contract
+handoff_at: "2026-12-11T19:00:00Z"
+skill:
+  skill_id: backend-engineering
+  version: "0.1.0"
 objective: Review the API contract for consistency with approved requirements.
+selection_rationale: The task concerns server-side API behavior, so the Backend Engineering Skill and a backend-focused reviewer are appropriate.
 context_refs:
   - docs/requirements/API-REQ-001.md
+input_artifacts:
+  - reference: docs/requirements/API-REQ-001.md
+    version: "1.2"
+  - reference: openapi.yaml
+    commit_sha: "0123456789abcdef0123456789abcdef01234567"
 scope:
   allowed_paths:
     - docs/api/**

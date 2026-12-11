@@ -70,7 +70,7 @@ Install the pinned validation dependencies:
 python -m pip install -r requirements-validation.txt
 ```
 
-Run the validation regression tests and repository checks locally:
+Run the validation tests and repository checks locally:
 
 ```bash
 python -m unittest discover -s tests -v
@@ -78,9 +78,9 @@ python scripts/validate_repository.py
 python scripts/validate_templates.py
 ```
 
-The pinned dependencies include the optional RFC 3339 format validator required by JSON Schema's `date-time` checker. The repository validator also fails when a schema uses a format for which no checker is registered.
+The agent-task schema tests exercise positive and negative lifecycle cases, including missing approval, missing versioned inputs, and attempts to accept work without passing validation and independent review. The repository integrity validator checks schema definitions, Skill manifest conformance, unique stable IDs, required instruction files, declared references, routing coverage, and registered schema examples.
 
-GitHub Actions runs these checks on pull requests that change Skills, schemas, routing, templates, evaluation data, validation code, or the top-level operating documents, and on pushes to `main`. These checks do not replace behavioral regression tests or human review.
+GitHub Actions runs these checks on pull requests that change Skills, schemas, routing, templates, evaluation data, validation code, and the top-level operating documents, and on pushes to `main`. The template validator is a presence-based smoke check; it does not parse completed Markdown records or prove semantic equivalence. These checks do not replace full behavioral testing or human review.
 
 ## Governance
 

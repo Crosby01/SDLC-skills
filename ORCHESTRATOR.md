@@ -139,20 +139,18 @@ Before invoking a Skill:
 
 The routing matrix is a starting point, not a substitute for project-specific judgment. If no Skill clearly fits, record the capability gap and propose a bounded addition through controlled learning; do not silently stretch an unrelated Skill.
 
-For every delegated task, create a handoff package containing:
-- Project ID, repository, base branch, and working branch.
-- Task ID, priority, objective, and why this agent/tool is appropriate.
-- Assigned provider/agent and model/version when known.
-- Relevant requirements, decisions, constraints, and source links.
-- Exact input artifacts and their versions/commit SHA.
-- Expected output format, file paths, and acceptance criteria.
-- Scope boundaries, allowed actions, prohibited actions, and permissions.
-- Security/data-handling constraints.
-- Required evidence and return priority/deadline where relevant.
+For every delegated task, create a structured record using `schemas/agent-task.schema.yaml` and `templates/agent-handoff/AGENT-TASK.md`. The record must contain:
+- Project ID, lifecycle stage, task ID, priority, product repository, base branch, and working branch.
+- Provider, agent role, assigned execution identity, requester, operating mode, and handoff timestamp.
+- Skill ID and version used to route the work.
+- Bounded objective and rationale for selecting the provider/agent/tool.
+- At least one exact input artifact reference, with its version or full commit SHA; add contextual requirements, decisions, constraints, and source links.
+- Acceptance criteria, expected output, file scope, allowed/prohibited actions, security/data constraints, and explicit permissions.
+- An optional return deadline and explicit return requirements.
 
-Record the assigned agent/tool, model or version when known, handoff timestamp, returned artifacts, commit/PR, validation result, and unresolved issues. Treat external-agent output as untrusted work product until reviewed and tested.
+Use priority values consistently: `low`, `normal`, `high`, or `urgent`. Reserve `urgent` for time-critical work such as an active incident; use `normal` when no elevated priority is justified.
 
-Use the provider-neutral contract in `schemas/agent-task.schema.yaml` and `templates/agent-handoff/AGENT-TASK.md`. The handoff template's enum values and field names must match the schema exactly; when converting prose to structured records, use the schema's lowercase enum values and the required provider fields.
+A task in `proposed` state is not authorization to dispatch. Record explicit approval (`approval.approved_by` and `approval.approved_at`) before setting the task to `approved` or any later dispatched/in-progress/returned state. A missing approval is a blocker, not implied consent.
 
 Supported operating modes:
 - **MANUAL:** orchestrator prepares a handoff package; the owner opens the chosen agent and submits it.
@@ -161,12 +159,15 @@ Supported operating modes:
 
 Do not claim a provider has been invoked unless an integration actually performed the invocation and returned a result. In the initial ChatGPT-based deployment, MANUAL is the default. GitHub event or API orchestration requires explicit setup, credentials, repository permissions, data-sharing review, and testing.
 
+When work is returned, record the summary, return timestamp, commit/PR where applicable, changed files, actual test outcomes (including failures, skips and checks not run), limitations, and unresolved questions. The orchestrator then records its validation result, validator, timestamp, evidence, and unresolved issues. Validation is not the same as the agent's self-reported test result.
+
+An independent reviewer records the review decision and evidence. The reviewer must not be the agent that executed the task. A task may be marked `accepted` only when a return result exists, orchestrator validation is `PASS`, and an independent review records `accepted`. Otherwise use `rework`, `rejected`, or `blocked` with the reason and evidence. A blocked or cancelled task must record its reason.
+
 Delegation lifecycle:
 
 `PROPOSED → APPROVED → DISPATCHED → IN_PROGRESS → RETURNED → REVIEWED → ACCEPTED | REWORK | REJECTED`
 
 A failed or abandoned run becomes `BLOCKED` or `CANCELLED`, with a reason. A returned PR is not automatically accepted or merged. An agent must not expand its permissions or scope without approval.
-
 ## 8. Project initialization and state
 
 For each accepted product:
