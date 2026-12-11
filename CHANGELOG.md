@@ -4,6 +4,10 @@ All notable changes to this repository are recorded here.
 
 ## Unreleased
 
+### Fixed
+- Pin the RFC 3339 validator used by JSON Schema format checks and fail validation when a declared schema format has no registered checker.
+- Add malformed date-time regression tests and include top-level operating documents in the validation workflow's pull-request path filters.
+
 ### Integration
 - Added a lifecycle-to-Skill routing matrix with primary/supporting role boundaries and evidence handoffs for all 12 Skills.
 - Aligned project initialization, agent handoff, and SLI/SLO templates with their machine-readable schema enum values and required fields.

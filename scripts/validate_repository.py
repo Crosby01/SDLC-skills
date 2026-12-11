@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
+from typing import Iterator
 
 import yaml
 from jsonschema import Draft202012Validator, FormatChecker
@@ -26,6 +27,19 @@ def load_yaml(path: Path):
         return yaml.safe_load(stream)
 
 
+def iter_schema_formats(value: object) -> Iterator[str]:
+    """Yield every JSON Schema format declared in a schema document."""
+    if isinstance(value, dict):
+        format_name = value.get("format")
+        if isinstance(format_name, str):
+            yield format_name
+        for child in value.values():
+            yield from iter_schema_formats(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from iter_schema_formats(child)
+
+
 def main() -> int:
     errors: list[str] = []
     schema_files = sorted(SCHEMAS.glob("*.yaml"))
@@ -44,6 +58,18 @@ def main() -> int:
             errors.append(f"{path.relative_to(ROOT)}: invalid schema: {exc}")
 
     format_checker = FormatChecker()
+    declared_formats = {
+        format_name
+        for schema in parsed_schemas.values()
+        for format_name in iter_schema_formats(schema)
+    }
+    missing_formats = declared_formats.difference(format_checker.checkers)
+    for format_name in sorted(missing_formats):
+        errors.append(
+            f"JSON Schema format '{format_name}' is used but no checker is registered. "
+            "Install the corresponding validation dependency."
+        )
+
     skill_schema = parsed_schemas.get("skill.schema.yaml")
     skill_validator = Draft202012Validator(skill_schema, format_checker=format_checker) if skill_schema else None
     if skill_validator is None:
