@@ -5,6 +5,10 @@ All notable changes to this repository are recorded here.
 ## Unreleased
 
 ### Added
+- Add a machine-validated project retirement record and execution plan with owner authorization, dependency discovery, data-retention/legal-hold controls, backup/restore decisions, credential/workload shutdown, infrastructure approval, and independent completion verification.
+- Add regression tests that reject unapproved deletion/deprovisioning, unresolved dependencies, self-approval, and incomplete shutdown.
+
+### Added
 - Add an evidence-backed proposal workflow for reusable central Skill and standards changes, including generalizability, pinned-baseline impact, regression evidence, and independent owner approval.
 - Add a Skill change proposal schema, example, and template; require proposed changes to use a reviewed pull request and CI evidence.
 

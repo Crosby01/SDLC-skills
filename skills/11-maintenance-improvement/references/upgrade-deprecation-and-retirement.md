@@ -51,3 +51,10 @@ Before retirement:
 - Record completion evidence and residual obligations.
 
 Never assume data deletion, account closure, or vendor contract cancellation is authorized by a technical decommissioning task.
+
+
+## Controlled decommissioning execution
+
+A retirement request is not permission to destroy resources. Create a retirement record using `schemas/retirement.schema.yaml` and `templates/maintenance-improvement/RETIREMENT-PLAN.md`. Complete consumer/dependency discovery and user/contract review before authorization. Obtain explicit project-owner approval for the scope and execution window. Data deletion additionally requires data-owner approval and confirmed legal-hold clearance; infrastructure deprovisioning requires explicit approval. Persistent data requires an approved disposition and backup/restore decision. Inventory credentials, jobs, queues, webhooks, traffic routes, shared resources, and recurring vendor services.
+
+Do not perform destructive steps while required ownership, approval, consumer, retention, legal-hold, or recovery information is missing or blocked. Execute only approved actions, log each actor/action/time/evidence, and obtain independent shutdown verification. Mark retirement complete only when the completion checks in the schema and template are satisfied. Record residual retention, contractual, security, and operational obligations with owners and dates.

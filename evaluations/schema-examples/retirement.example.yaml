@@ -1,0 +1,62 @@
+retirement_id: RET-0001
+project_id: sample-api
+repository: example-org/sample-api
+requested_by: project-maintainer
+owner: product-owner
+technical_lead: engineering-lead
+status: planned
+created_at: "2026-12-11T18:00:00Z"
+target_shutdown_at: "2027-01-15T12:00:00Z"
+scope:
+  systems:
+    - sample-api application
+    - sample-api staging environment
+  environments:
+    - staging
+  excluded_items:
+    - shared PostgreSQL cluster
+dependencies:
+  inventory_status: completed
+  known_consumers: []
+  migration_or_notification_plan: No active consumers identified; retain evidence and recheck before shutdown.
+  evidence:
+    - quality/retirement/dependency-inventory.md
+user_impact:
+  assessment: Internal test service; no external users identified.
+  communications_required: false
+  contractual_review: not_applicable
+data:
+  persistent_data: true
+  disposition: retain
+  data_owner: data-owner
+  evidence:
+    - quality/retirement/data-retention-decision.md
+  retention_review: completed
+  legal_hold: not_applicable
+backup_restore:
+  required: true
+  plan: Retain approved database snapshot under existing retention policy and verify restore before shutdown.
+  status: restore_tested
+  evidence:
+    - quality/retirement/restore-test.txt
+credentials:
+  inventory_status: completed
+  revocation_plan: Inventory and revoke project-specific tokens and service credentials after workload shutdown.
+  revocation_status: not_started
+workloads:
+  scheduled_jobs: stopped
+  queues: not_applicable
+  webhooks: not_applicable
+  traffic: disabled
+  evidence:
+    - quality/retirement/workload-shutdown-checklist.md
+infrastructure:
+  deprovision_required: false
+  deprovision_status: not_required
+  recurring_services_review: completed
+verification:
+  shutdown_status: not_started
+  residual_obligations:
+    - Retained database snapshot remains subject to retention policy.
+  evidence: []
+decision_notes: Example only; not an actual retirement authorization or completion record.
