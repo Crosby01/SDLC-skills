@@ -16,7 +16,7 @@ VALIDATOR = Draft202012Validator(SCHEMA, format_checker=FormatChecker())
 
 
 def proposal_errors(record: dict) -> list:
-    errors = list(proposal_errors(record))
+    errors = list(VALIDATOR.iter_errors(record))
     if record.get("status") == "approved":
         approver = (record.get("approval") or {}).get("approved_by")
         if approver in {record.get("proposed_by"), record.get("implementation_by")}:
