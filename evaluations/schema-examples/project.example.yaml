@@ -4,11 +4,40 @@ repository: example-org/sample-commerce
 workspace: chatgpt-project/sample-commerce
 owner: Alex Smith
 tier: standard
+tier_rationale: User-facing commerce application with authenticated accounts and persistent customer/order data.
 status: active
 current_stage: implementation
 engineering_baseline:
   version: 0.1.0
   commit: 3f73e156cfacbce0c2ac184dac50d9e815ebe811
+lifecycle:
+  operational: true
+  technical_maintainer: Alex Smith
+  support_expectation: Business-hours support; critical incidents escalated to the owner.
+  maintenance_review_due: "2027-01-09"
+minimum_controls:
+  - control_id: version_control
+    status: PASS
+    evidence: [repository/default-branch-and-pr-workflow.md]
+  - control_id: automated_tests
+    status: PASS
+    evidence: [quality/evidence/automated-tests.md]
+  - control_id: secret_hygiene
+    status: PASS
+    evidence: [security/secret-handling.md]
+  - control_id: input_validation
+    status: PASS
+    evidence: [quality/evidence/input-validation-tests.md]
+  - control_id: conditional_authorization
+    status: PASS
+    evidence: [security/authorization-review.md]
+  - control_id: conditional_data_recovery
+    status: BLOCKED
+    rationale: Restore rehearsal has not yet been completed.
+    evidence: [operations/backup-recovery-plan.md]
+  - control_id: setup_documentation
+    status: PASS
+    evidence: [README.md]
 stage_dispositions:
   - stage: security-engineering
     disposition: REQUIRED
@@ -25,6 +54,6 @@ blockers:
 risks:
   - Payment provider integration is not yet verified.
 approvals: []
-next_action: Complete security review.
+next_action: Complete security review and backup restore rehearsal.
 created_at: "2026-12-09"
-updated_at: "2026-12-09"
+updated_at: "2026-12-11"
