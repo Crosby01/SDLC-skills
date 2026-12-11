@@ -64,14 +64,23 @@ A skill is a versioned playbook. It does not automatically execute as an autonom
 
 ## Validation
 
-Run the repository integrity validator locally:
+Install the pinned validation dependencies:
 
 ```bash
-python -m pip install PyYAML jsonschema
-python scripts/validate_repository.py
+python -m pip install -r requirements-validation.txt
 ```
 
-GitHub Actions runs the validator on pull requests that change Skills, schemas, routing, or validator files, and on pushes to `main`. It checks YAML schema definitions, Skill manifest conformance, unique stable IDs, required instruction files, declared references, and routing matrix coverage. It does not replace behavioral regression tests, template-example validation, or human review.
+Run the validation regression tests and repository checks locally:
+
+```bash
+python -m unittest discover -s tests -v
+python scripts/validate_repository.py
+python scripts/validate_templates.py
+```
+
+The pinned dependencies include the optional RFC 3339 format validator required by JSON Schema's `date-time` checker. The repository validator also fails when a schema uses a format for which no checker is registered.
+
+GitHub Actions runs these checks on pull requests that change Skills, schemas, routing, templates, evaluation data, validation code, or the top-level operating documents, and on pushes to `main`. These checks do not replace behavioral regression tests or human review.
 
 ## Governance
 
