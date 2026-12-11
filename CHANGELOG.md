@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Require every project record to name an accountable owner and explain its tier selection.
+- Define seven evidence-backed minimum controls for every project tier, with explicit handling for blocked and not-applicable controls.
+- Require technical maintainer, support expectation, and maintenance review date for operational projects.
+- Add executable project-governance validation and regression tests; prevent an overall PASS when a minimum control is BLOCKED.
+- Add project governance readiness to the quality-gate policy and initialization template.
+
 All notable changes to this repository are recorded here.
 
 ## Unreleased
