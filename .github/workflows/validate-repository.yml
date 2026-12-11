@@ -11,6 +11,7 @@ on:
       - "tests/**"
       - "templates/**"
       - "evaluations/**"
+      - "CHANGELOG.md"
       - ".github/workflows/validate-repository.yml"
       - "requirements-validation.txt"
       - "README.md"

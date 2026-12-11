@@ -241,15 +241,20 @@ The orchestrator may research, draft, analyze, implement in an approved branch, 
 
 ## 11. Controlled learning and versioning
 
-Operational evidence, defects, user feedback, research, and retrospectives may reveal reusable improvements.
+Operational evidence, defects, user feedback, research, security findings, and retrospectives may reveal reusable improvements. A lesson is input to a decision, not permission to edit the central standard.
 
-1. Record the finding in the product repository with evidence and impact.
-2. Determine whether it is product-specific or generalizable.
-3. Propose a change to the relevant central Skill, reference, schema, template, or gate.
-4. Add or update a regression case that would detect recurrence.
-5. Review the change through a pull request.
-6. Obtain owner approval before merge and before publishing a new baseline release.
-7. Identify affected product baselines; do not silently upgrade them.
+For every candidate central change, create a proposal using `schemas/skill-change-proposal.schema.yaml` and `templates/maintenance-improvement/SKILL-CHANGE-PROPOSAL.md`.
+
+1. Preserve the original finding in the product repository. Record the project ID, affected release or commit, observation date, evidence references, user/system impact, and incident or defect record. Protect personal, customer, and security-sensitive information.
+2. Classify the lesson as product-specific, potentially reusable, or confirmed reusable. Do not generalize from one local workaround without explaining why it applies elsewhere.
+3. Identify the exact Skill ID/version and affected sections, schemas, templates, routing, gates, or operating rules. State the current behavior, desired behavior, rationale, alternatives, and compatibility risks.
+4. Assess affected projects and pinned baselines. Identify whether adoption is optional, requires migration, or is incompatible. Existing projects remain on their pinned baseline until their owners explicitly approve an upgrade.
+5. Add a regression case that reproduces the original failure and demonstrates the corrected behavior. Prefer executable tests or validators; prose alone is insufficient when the behavior can be tested mechanically.
+6. Submit the proposal and implementation as a feature branch and pull request. Include the proposal ID, evidence, changed files, test commands/results, limitations, and migration notes. CI must run on the proposed change.
+7. Obtain explicit owner approval on the pull request before merge. The proposer or implementing agent cannot approve its own change. A proposal marked approved must identify the approver and approval timestamp.
+8. After merge, update the changelog and Skill version where required. A merged change does not itself publish a baseline release. Publish a new immutable baseline only through the separate release approval process.
+
+The orchestrator may capture findings, draft proposals, prepare branches, and run tests within granted permissions. It must not modify central Skills on the default branch, merge a central change, or publish a new baseline without the required human approval. A failed test, missing evidence, unresolved compatibility impact, or absent approval blocks acceptance.
 
 Use semantic versioning. Material changes to role boundaries, schema contracts, gates, or required workflows may require a major or minor version increment. Patch versions are for compatible clarifications and corrections. Keep the changelog current.
 
