@@ -74,9 +74,9 @@ class ProjectGovernanceSchemaTests(unittest.TestCase):
         control.pop("rationale", None)
         self.assertTrue(self.errors(record))
 
-    def test_baseline_commit_must_be_hexadecimal(self):
+    def test_baseline_commit_must_be_full_40_character_sha(self):
         record = copy.deepcopy(EXAMPLE)
-        record["engineering_baseline"]["commit"] = "not-a-sha"
+        record["engineering_baseline"]["commit"] = "a1b2c3d"
         self.assertTrue(self.errors(record))
 
     def test_duplicate_control_ids_fail(self):
