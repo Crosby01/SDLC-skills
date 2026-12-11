@@ -1,30 +1,65 @@
 $schema: "https://json-schema.org/draft/2020-12/schema"
 title: SDLC Agent Task Contract
 type: object
-required: [task_id, provider, mode, repository, objective, scope, acceptance_criteria, permissions, status]
+required: [task_id, project_id, stage, priority, provider, assigned_to, requested_by, mode, repository, base_branch, working_branch, handoff_at, skill, objective, selection_rationale, input_artifacts, scope, acceptance_criteria, permissions, status]
 properties:
-  task_id: { type: string }
+  task_id: { type: string, minLength: 1 }
+  project_id: { type: string, pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$" }
+  stage: { type: string, minLength: 1 }
+  priority:
+    enum: [low, normal, high, urgent]
+    description: "Urgent is reserved for time-critical work such as an active incident; normal is the default."
   provider:
     type: object
     required: [name, agent_role]
     properties:
-      name: { type: string, description: "Provider or agent identifier, e.g. claude-code" }
+      name: { type: string, minLength: 1, description: "Provider or tool identifier, e.g. claude-code." }
       model: { type: string }
-      agent_role: { type: string }
+      agent_role: { type: string, minLength: 1 }
+    additionalProperties: false
+  assigned_to: { type: string, minLength: 1, description: "Named agent, person, or execution identity receiving the task." }
+  requested_by: { type: string, minLength: 1 }
   mode: { enum: [manual, github_event, api_orchestrated] }
-  repository: { type: string }
-  base_branch: { type: string }
-  working_branch: { type: string }
-  objective: { type: string }
-  context_refs: { type: array, items: { type: string } }
+  repository: { type: string, minLength: 1, description: "Product repository in owner/name form." }
+  base_branch: { type: string, minLength: 1 }
+  working_branch: { type: string, minLength: 1 }
+  handoff_at: { type: string, format: date-time }
+  return_deadline: { type: string, format: date-time }
+  skill:
+    type: object
+    required: [skill_id, version]
+    properties:
+      skill_id: { type: string, minLength: 1 }
+      version: { type: string, pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+$" }
+    additionalProperties: false
+  objective: { type: string, minLength: 1 }
+  selection_rationale: { type: string, minLength: 1 }
+  context_refs: { type: array, items: { type: string, minLength: 1 } }
+  input_artifacts:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      required: [reference]
+      properties:
+        reference: { type: string, minLength: 1 }
+        version: { type: string, minLength: 1 }
+        commit_sha: { type: string, pattern: "^[0-9a-f]{40}$" }
+        notes: { type: string }
+      anyOf:
+        - required: [version]
+        - required: [commit_sha]
+      additionalProperties: false
   scope:
     type: object
+    required: [allowed_paths, excluded_paths, allowed_actions, prohibited_actions]
     properties:
       allowed_paths: { type: array, items: { type: string } }
       excluded_paths: { type: array, items: { type: string } }
       allowed_actions: { type: array, items: { type: string } }
       prohibited_actions: { type: array, items: { type: string } }
-  acceptance_criteria: { type: array, minItems: 1, items: { type: string } }
+    additionalProperties: false
+  acceptance_criteria: { type: array, minItems: 1, items: { type: string, minLength: 1 } }
   constraints: { type: array, items: { type: string } }
   permissions:
     type: object
@@ -34,19 +69,136 @@ properties:
       secrets: { enum: [none, explicitly_scoped] }
       merge: { type: boolean }
       production: { type: boolean }
-  status:
-    enum: [proposed, approved, dispatched, in_progress, returned, reviewed, accepted, rework, rejected, blocked, cancelled]
-  return_requirements:
-    type: array
-    items: { type: string }
+    additionalProperties: false
+  approval:
+    type: object
+    required: [approved_by, approved_at]
+    properties:
+      approved_by: { type: string, minLength: 1 }
+      approved_at: { type: string, format: date-time }
+      reference: { type: string }
+    additionalProperties: false
+  status: { enum: [proposed, approved, dispatched, in_progress, returned, reviewed, accepted, rework, rejected, blocked, cancelled] }
+  return_requirements: { type: array, minItems: 1, items: { type: string, minLength: 1 } }
   result:
     type: object
+    required: [summary]
     properties:
-      summary: { type: string }
-      commit: { type: string }
+      summary: { type: string, minLength: 1 }
+      returned_at: { type: string, format: date-time }
+      commit: { type: string, pattern: "^[0-9a-f]{40}$" }
       pull_request: { type: string }
       changed_files: { type: array, items: { type: string } }
-      tests: { type: array, items: { type: string } }
+      tests:
+        type: array
+        items:
+          type: object
+          required: [name, status, actual]
+          properties:
+            name: { type: string, minLength: 1 }
+            command: { type: string }
+            expected: { type: string }
+            actual: { type: string, minLength: 1 }
+            status: { enum: [passed, failed, skipped, blocked, not_run] }
+            evidence: { type: array, items: { type: string } }
+          additionalProperties: false
       limitations: { type: array, items: { type: string } }
       follow_up_questions: { type: array, items: { type: string } }
+    additionalProperties: false
+  validation:
+    type: object
+    required: [result, validated_by, validated_at]
+    properties:
+      result: { enum: [NOT_RUN, PASS, REWORK, BLOCKED] }
+      validated_by: { type: string, minLength: 1 }
+      validated_at: { type: string, format: date-time }
+      evidence: { type: array, items: { type: string } }
+      unresolved_issues: { type: array, items: { type: string } }
+    additionalProperties: false
+  review:
+    type: object
+    required: [reviewer, reviewed_at, decision]
+    properties:
+      reviewer: { type: string, minLength: 1 }
+      reviewed_at: { type: string, format: date-time }
+      decision: { enum: [pending, accepted, rework, rejected] }
+      evidence: { type: array, items: { type: string } }
+      notes: { type: string }
+    additionalProperties: false
+  blocker_reason: { type: string, minLength: 1 }
+  cancellation_reason: { type: string, minLength: 1 }
+allOf:
+  - if:
+      properties:
+        status: { enum: [approved, dispatched, in_progress, returned, reviewed, accepted, rework, rejected] }
+      required: [status]
+    then:
+      required: [approval]
+  - if:
+      properties:
+        status: { enum: [returned, reviewed, accepted, rework, rejected] }
+      required: [status]
+    then:
+      required: [result]
+  - if:
+      properties:
+        status: { enum: [reviewed, accepted, rework, rejected] }
+      required: [status]
+    then:
+      required: [validation, review]
+  - if:
+      properties:
+        status: { const: reviewed }
+      required: [status]
+    then:
+      properties:
+        review:
+          properties:
+            decision: { const: pending }
+  - if:
+      properties:
+        status: { const: accepted }
+      required: [status]
+    then:
+      properties:
+        validation:
+          properties:
+            result: { const: PASS }
+          required: [result]
+        review:
+          properties:
+            decision: { const: accepted }
+          required: [reviewer, reviewed_at, decision]
+  - if:
+      properties:
+        status: { const: rework }
+      required: [status]
+    then:
+      properties:
+        review:
+          properties:
+            decision: { const: rework }
+          required: [decision]
+  - if:
+      properties:
+        status: { const: rejected }
+      required: [status]
+    then:
+      properties:
+        review:
+          properties:
+            decision: { const: rejected }
+          required: [decision]
+  - if:
+      properties:
+        status: { const: blocked }
+      required: [status]
+    then:
+      required: [blocker_reason]
+  - if:
+      properties:
+        status: { const: cancelled }
+      required: [status]
+    then:
+      required: [cancellation_reason]
 additionalProperties: false
