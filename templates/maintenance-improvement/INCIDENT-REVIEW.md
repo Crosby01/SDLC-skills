@@ -43,3 +43,8 @@
 - Security/QA/DevOps/observability follow-up:
 - Reusable Skill/standard proposal:
 - Review date:
+
+
+## Reusable Skill or standard change proposal
+
+A lesson from this incident is not automatically a reusable rule. If a central change may be warranted, create a separate `SKILL-CHANGE-PROPOSAL.md` record with evidence, generalizability assessment, exact Skill/version, affected product baselines, compatibility impact, and a regression case. Submit implementation through a reviewed pull request. The proposal must not be marked approved without explicit approval by an owner other than the proposer/implementer. Keep the original incident record in the product repository; do not copy sensitive incident data into the central repository.

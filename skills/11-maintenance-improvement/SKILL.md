@@ -213,7 +213,7 @@ Report:
 - Deferred work, risk owner, and revisit date.
 - Changes proposed for reusable Skills or standards.
 
-Submit central Skill/standard changes through the governed proposal and review process. Product-specific fixes do not automatically change the central baseline.
+Submit central Skill/standard changes through the governed proposal and review process. Use `templates/maintenance-improvement/SKILL-CHANGE-PROPOSAL.md` and validate against `schemas/skill-change-proposal.schema.yaml`. Preserve source evidence, distinguish facts from hypotheses, assess generalizability and pinned-baseline impact, and add a regression case. Submit implementation through a feature branch and pull request with CI evidence. Require explicit approval from an owner other than the proposer/implementer before merge. A merged change does not automatically publish a new baseline. Product-specific fixes do not automatically change the central baseline.
 
 ## 6. Required outputs
 

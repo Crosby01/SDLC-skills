@@ -5,6 +5,10 @@ All notable changes to this repository are recorded here.
 ## Unreleased
 
 ### Added
+- Add an evidence-backed proposal workflow for reusable central Skill and standards changes, including generalizability, pinned-baseline impact, regression evidence, and independent owner approval.
+- Add a Skill change proposal schema, example, and template; require proposed changes to use a reviewed pull request and CI evidence.
+
+### Added
 - Require every project record to name an accountable owner and explain its tier selection.
 - Define seven evidence-backed minimum controls for every project tier, with explicit handling for blocked and not-applicable controls.
 - Require technical maintainer, support expectation, and maintenance review date for operational projects.

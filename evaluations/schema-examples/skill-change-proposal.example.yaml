@@ -1,0 +1,49 @@
+proposal_id: SCP-0001
+created_at: "2026-12-11T20:30:00Z"
+proposed_by: project-maintainer
+implementation_by: backend-engineer
+source:
+  project_id: sample-api
+  repository: example-org/sample-api
+  artifact: quality/incidents/INC-0042.md
+  commit_sha: "0123456789abcdef0123456789abcdef01234567"
+  observed_at: "2026-12-10T14:20:00Z"
+  evidence:
+    - quality/evidence/INC-0042-request-validation-test.txt
+  incident_or_defect_id: INC-0042
+classification: potentially_reusable
+target:
+  skill_id: backend-engineering
+  current_version: "0.1.0"
+  affected_paths:
+    - skills/06-backend-engineering/SKILL.md
+finding:
+  summary: An input validation boundary was omitted from a request workflow.
+  expected_behavior: Untrusted request fields are validated before business logic executes.
+  observed_behavior: A malformed field reached service logic and caused an avoidable server error.
+  impact: The endpoint returned an unexpected server error for invalid client input.
+  facts:
+    - A regression test reproduced the invalid request and captured the server error response.
+  hypotheses:
+    - The implementation checklist may not make boundary validation explicit enough.
+proposed_change:
+  summary: Make boundary validation explicit in the backend implementation checklist.
+  rationale: A clear checklist item may prevent similar omissions across projects.
+  changes:
+    - Add a requirement to identify and test validation at every untrusted input boundary.
+  alternatives_considered:
+    - Keep the guidance product-specific and monitor for recurrence before changing the central Skill.
+regression:
+  cases:
+    - A malformed request field is rejected with the documented client-error response before service logic executes.
+  verification_method: Automated controller integration test plus repository CI.
+  evidence:
+    - quality/evidence/validation-regression-test.txt
+compatibility:
+  breaking_change: false
+  affected_projects:
+    - sample-api pinned to central baseline 0.1.0; upgrade remains owner-controlled.
+  assessment: Clarification only; existing project baselines remain unchanged unless owners approve an upgrade.
+  migration_notes: No migration required.
+status: proposed
+decision_notes: Example only; not an actual incident or approval record.
