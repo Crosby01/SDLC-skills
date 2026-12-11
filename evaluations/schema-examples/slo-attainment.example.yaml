@@ -1,0 +1,19 @@
+record_id: checkout-availability-2026-12
+objective_id: checkout-availability
+objective_status_snapshot: active
+evaluation_window_start: "2026-12-01T00:00:00Z"
+evaluation_window_end: "2026-12-31T23:59:59Z"
+evaluated_at: "2027-01-01T02:00:00Z"
+evaluator: reliability-review
+measurement_source: OpenTelemetry metrics and checkout outcome events
+measurement_query: sum(checkout_success_total) / sum(checkout_eligible_total)
+good_events: 9950
+total_events: 10000
+measured_value: 0.995
+target_value: 0.995
+result: met
+evidence_refs:
+  - evidence/slo/checkout-availability-2026-12-query.txt
+  - evidence/slo/checkout-availability-2026-12-export.csv
+limitations:
+  - Synthetic checks are excluded from this event population.

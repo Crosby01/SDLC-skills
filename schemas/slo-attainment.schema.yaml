@@ -1,0 +1,23 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: SLO Attainment Evidence Record
+type: object
+required: [record_id, objective_id, objective_status_snapshot, evaluation_window_start, evaluation_window_end, evaluated_at, evaluator, measurement_source, measurement_query, good_events, total_events, measured_value, target_value, result, evidence_refs]
+properties:
+  record_id: { type: string, minLength: 1 }
+  objective_id: { type: string, minLength: 1 }
+  objective_status_snapshot: { enum: [approved, active] }
+  evaluation_window_start: { type: string, format: date-time }
+  evaluation_window_end: { type: string, format: date-time }
+  evaluated_at: { type: string, format: date-time }
+  evaluator: { type: string, minLength: 1 }
+  measurement_source: { type: string, minLength: 1 }
+  measurement_query: { type: string, minLength: 1 }
+  good_events: { type: integer, minimum: 0 }
+  total_events: { type: integer, minimum: 1 }
+  measured_value: { type: number }
+  target_value: { type: number }
+  result: { enum: [met, not_met, insufficient_data] }
+  evidence_refs: { type: array, minItems: 1, items: { type: string, minLength: 1 } }
+  limitations: { type: array, items: { type: string } }
+  notes: { type: string }
+additionalProperties: false

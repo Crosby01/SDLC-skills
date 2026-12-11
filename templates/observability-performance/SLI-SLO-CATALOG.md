@@ -1,6 +1,6 @@
 # Service Indicator and Objective Record
 
-Use one record per service objective. Keep candidate targets separate from approved objectives. Serialize using `schemas/service-objective.schema.yaml`.
+Use one record per service objective. Serialize using `schemas/service-objective.schema.yaml`. A proposed target is not an approved objective, and an approved objective is not evidence of attainment.
 
 ## Identity and ownership
 - `objective_id`:
@@ -25,14 +25,13 @@ Serialize these fields inside the required nested `sli` object:
 - `exclusions[]`: one string per exclusion, with rationale.
 
 ## Target and approval
-Serialize these fields inside the optional nested `target` object:
 - `target.value`:
 - `target.description`:
 - `target.target_type`: `internal_objective` / `contractual_sla` / `regulatory_requirement` / `proposed`
 - `target.approved_by`:
 - `target.approved_at`: ISO 8601 date-time
 
-Do not mark an objective `approved` or `active` without the appropriate owner approval. An internal objective is not automatically a contractual SLA or regulatory requirement.
+A `draft` or `proposed` objective may contain an unapproved candidate target. An `approved` or `active` objective MUST include target value/type and approval identity/timestamp. A `proposed` target cannot be marked approved or active. Internal objectives are not automatically contractual SLAs or regulatory requirements.
 
 ## Measurement limitations
 - `limitations[]`: data gaps, sampling, known bias, changes that invalidate comparison, and retention/access constraints.
