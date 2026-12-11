@@ -18,7 +18,7 @@ EXAMPLES = ROOT / "evaluations" / "schema-examples"
 REQUIRED_EXAMPLES = {
     "project.example.yaml", "gate.example.yaml", "agent-task.example.yaml",
     "adr.example.yaml", "gate-run.example.yaml",
-    "security-finding.example.yaml", "service-objective.example.yaml",
+    "security-finding.example.yaml", "service-objective.example.yaml", "slo-attainment.example.yaml",
 }
 
 

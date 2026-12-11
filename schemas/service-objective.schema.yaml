@@ -8,22 +8,23 @@ properties:
   workflow: { type: string }
   sli:
     type: object
-    required: [name, definition, unit]
+    required: [name, definition, good_event, total_event_population, unit, direction]
     properties:
       name: { type: string, minLength: 1 }
       definition: { type: string, minLength: 1 }
-      good_event: { type: string }
-      total_event_population: { type: string }
+      good_event: { type: string, minLength: 1 }
+      total_event_population: { type: string, minLength: 1 }
       unit: { type: string, minLength: 1 }
       direction: { enum: [higher_is_better, lower_is_better, within_range] }
     additionalProperties: false
   target:
     type: object
+    required: [value, description, target_type]
     properties:
       value: { type: [number, string] }
-      description: { type: string }
+      description: { type: string, minLength: 1 }
       target_type: { enum: [internal_objective, contractual_sla, regulatory_requirement, proposed] }
-      approved_by: { type: string }
+      approved_by: { type: string, minLength: 1 }
       approved_at: { type: string, format: date-time }
     additionalProperties: false
   evaluation_window: { type: string, minLength: 1 }
@@ -33,4 +34,15 @@ properties:
   status: { enum: [draft, proposed, approved, active, retired] }
   review_date: { type: string, format: date }
   limitations: { type: array, items: { type: string } }
+allOf:
+  - if:
+      properties: { status: { enum: [approved, active] } }
+      required: [status]
+    then:
+      required: [target]
+      properties:
+        target:
+          required: [approved_by, approved_at]
+          properties:
+            target_type: { enum: [internal_objective, contractual_sla, regulatory_requirement] }
 additionalProperties: false
