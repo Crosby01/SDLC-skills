@@ -125,6 +125,24 @@ Select a tier during intake and revisit it when risk, scope, data, or operating 
 
 Tier is a minimum process profile, not a risk ceiling. A small application can require FULL controls because of its data or impact. Record the rationale, selected controls, and any exceptions.
 
+### Mandatory minimum controls for every tier
+
+LIGHT reduces ceremony; it does not remove engineering fundamentals. Every project must record the following controls in `minimum_controls[]`, with evidence:
+
+- **Version control:** source and project artifacts are versioned; changes use a reviewable workflow appropriate to the project.
+- **Automated tests:** core behavior and important regressions have automated tests appropriate to the product.
+- **Secret hygiene:** credentials and private data are excluded from source control; configuration and secret handling are documented.
+- **Input validation:** untrusted input is validated at system boundaries.
+- **Conditional authorization:** if the product has authentication, accounts, roles, or protected resources, server-side authorization is verified. Mark NOT_APPLICABLE only with a reason and owner approval.
+- **Conditional data recovery:** if the product persists data that matters, backup/export and a credible recovery approach are documented. Mark NOT_APPLICABLE only with a reason and owner approval.
+- **Setup documentation:** another developer can understand prerequisites and reproduce the local build/run or test workflow.
+
+Each control is `PASS`, `BLOCKED`, or `NOT_APPLICABLE`. PASS requires a traceable evidence reference. BLOCKED requires a reason and remains a visible blocker. NOT_APPLICABLE requires a reason and named approval. A blocked minimum control cannot coexist with an overall project quality result of PASS.
+
+### Ownership and operational lifecycle
+
+Every project has a named accountable `owner` and a recorded `tier_rationale`. If `lifecycle.operational` is true, the project record must also name a `technical_maintainer`, define the support expectation, and set the next maintenance review date. A non-operational prototype still has an owner and an explicit lifecycle/disposal decision; it does not need a standing on-call arrangement.
+
 ## 7. Specialist routing and agent handoffs
 
 The orchestrator selects specialist Skills based on the project, tier, lifecycle stage, risk, triggers, and requested outcome. Use `orchestrator/skill-routing/SKILL-ROUTING-MATRIX.md` as the default routing map. The matrix identifies likely lead and supporting Skills, but it does not force every project through every Skill. A stage may use one Skill, several collaborating Skills, or a documented `ADAPTED`, `NOT_APPLICABLE`, or `DEFERRED` disposition. A specialist may be an instruction playbook, a human, an AI agent, or an external tool.

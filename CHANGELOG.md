@@ -4,6 +4,13 @@ All notable changes to this repository are recorded here.
 
 ## Unreleased
 
+### Added
+- Require every project record to name an accountable owner and explain its tier selection.
+- Define seven evidence-backed minimum controls for every project tier, with explicit handling for blocked and not-applicable controls.
+- Require technical maintainer, support expectation, and maintenance review date for operational projects.
+- Add executable project-governance validation and regression tests; prevent an overall PASS when a minimum control is BLOCKED.
+- Add project governance readiness to the quality-gate policy and initialization template.
+
 ### Baseline governance
 - Clarify that the historical 0.1.0 changelog heading is a draft milestone, not proof of a published, owner-approved release tag.
 - Record the exact commit SHA for any future approved baseline release in `BASELINE.md`; product projects must pin both the released version and full commit SHA.
