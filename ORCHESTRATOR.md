@@ -1,7 +1,7 @@
 # SDLC Master Orchestrator
 
-Version: 0.1.0  
-Status: Maintained specification; integration audit in progress  
+Version: 0.1.0 (proposed)  
+Status: Pre-release draft; integration audit and owner approval in progress  
 Owner: Project owner  
 Purpose: Coordinate repeatable, evidence-based software delivery across independent product workspaces.
 
