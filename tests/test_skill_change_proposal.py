@@ -6,6 +6,7 @@ import copy
 import unittest
 from pathlib import Path
 
+import sys
 import yaml
 from jsonschema import Draft202012Validator, FormatChecker
 
@@ -13,14 +14,15 @@ ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = yaml.safe_load((ROOT / "schemas" / "skill-change-proposal.schema.yaml").read_text(encoding="utf-8"))
 EXAMPLE = yaml.safe_load((ROOT / "evaluations" / "schema-examples" / "skill-change-proposal.example.yaml").read_text(encoding="utf-8"))
 VALIDATOR = Draft202012Validator(SCHEMA, format_checker=FormatChecker())
+sys.path.insert(0, str(ROOT / "scripts"))
+from validate_repository import validate_skill_change_proposal_approval
 
 
 def proposal_errors(record: dict) -> list:
     errors = list(VALIDATOR.iter_errors(record))
-    if record.get("status") == "approved":
-        approver = (record.get("approval") or {}).get("approved_by")
-        if approver in {record.get("proposed_by"), record.get("implementation_by")}:
-            errors.append(ValueError("Approver must be independent of proposer and implementer."))
+    approval_issue = validate_skill_change_proposal_approval(record)
+    if approval_issue:
+        errors.append(ValueError(approval_issue))
     return errors
 
 

@@ -41,6 +41,17 @@ def iter_schema_formats(value: object) -> Iterator[str]:
             yield from iter_schema_formats(child)
 
 
+def validate_skill_change_proposal_approval(instance: object) -> str | None:
+    """Reject self-approval of a central Skill change proposal."""
+    if not isinstance(instance, dict) or instance.get("status") != "approved":
+        return None
+    approval = instance.get("approval") or {}
+    approver = approval.get("approved_by")
+    if approver in {instance.get("proposed_by"), instance.get("implementation_by")}:
+        return "approval.approved_by must be independent of proposed_by and implementation_by."
+    return None
+
+
 def main() -> int:
     errors: list[str] = []
     schema_files = sorted(SCHEMAS.glob("*.yaml"))
@@ -150,6 +161,10 @@ def main() -> int:
             for issue in validator.iter_errors(instance):
                 location = ".".join(str(part) for part in issue.path) or "<root>"
                 errors.append(f"{example_path.relative_to(ROOT)} [{location}]: {issue.message}")
+            if example_path.name == "skill-change-proposal.example.yaml":
+                approval_issue = validate_skill_change_proposal_approval(instance)
+                if approval_issue:
+                    errors.append(f"{example_path.relative_to(ROOT)}: {approval_issue}")
             validated_examples += 1
         except Exception as exc:
             errors.append(f"{example_path.relative_to(ROOT)}: invalid YAML or validation error: {exc}")
