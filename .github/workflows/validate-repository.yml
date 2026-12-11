@@ -44,6 +44,9 @@ jobs:
       - name: Test schema format validation
         run: python -m unittest discover -s tests -v
 
+      - name: Validate Skill document identity
+        run: python scripts/validate_skill_documents.py
+
       - name: Validate schemas, Skills, references, and examples
         run: python scripts/validate_repository.py
 
