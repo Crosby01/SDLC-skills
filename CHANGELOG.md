@@ -1,5 +1,7 @@
 # Changelog
 
+All notable changes to this repository are recorded here.
+
 ## Unreleased
 
 ### Added
@@ -8,10 +10,6 @@
 - Require technical maintainer, support expectation, and maintenance review date for operational projects.
 - Add executable project-governance validation and regression tests; prevent an overall PASS when a minimum control is BLOCKED.
 - Add project governance readiness to the quality-gate policy and initialization template.
-
-All notable changes to this repository are recorded here.
-
-## Unreleased
 
 ### Baseline governance
 - Clarify that the historical 0.1.0 changelog heading is a draft milestone, not proof of a published, owner-approved release tag.
