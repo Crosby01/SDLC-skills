@@ -7,7 +7,7 @@ Create this package in each product repository before substantial implementation
 - `name` (Product name):
 - `repository` (GitHub owner/repository):
 - `workspace` (Product workspace):
-- `owner`:
+- `owner` (required accountable project/product owner):
 - `created_at` (YYYY-MM-DD):
 - `status`: `proposed` / `active` / `paused` / `blocked` / `completed` / `archived`
 - `current_stage`: current lifecycle stage using the project's agreed stage name.
@@ -55,6 +55,7 @@ Create this package in each product repository before substantial implementation
 
 ## 6. Classification and lifecycle
 - `tier`: `light` / `standard` / `full`
+- `tier_rationale` (required):
 - Risk rationale:
 - Data sensitivity:
 - Applicable lifecycle stages:
@@ -79,6 +80,30 @@ Record each row as one item in `stage_dispositions[]`. Use exact uppercase `disp
 | Observability and Performance | | | |
 | Maintenance and Improvement | | | |
 | Retrospective and controlled learning | | | |
+
+### Lifecycle ownership record
+
+Serialize this section as `lifecycle`:
+- `lifecycle.operational`: `true` / `false`
+- `lifecycle.technical_maintainer` (required when operational is true):
+- `lifecycle.support_expectation` (required when operational is true):
+- `lifecycle.maintenance_review_due` (YYYY-MM-DD; required when operational is true):
+
+### Mandatory minimum controls
+
+Record all seven control IDs in `minimum_controls[]`. Each item needs `control_id`, `status` (`PASS`, `BLOCKED`, or `NOT_APPLICABLE`), and at least one `evidence` reference. `BLOCKED` also needs a rationale. `NOT_APPLICABLE` needs both a rationale and `approved_by`.
+
+| control_id | What it verifies |
+|---|---|
+| `version_control` | Versioned source and reviewable change workflow |
+| `automated_tests` | Automated tests for core behavior and important regressions |
+| `secret_hygiene` | No committed credentials/private data; safe configuration |
+| `input_validation` | Validation of untrusted inputs at system boundaries |
+| `conditional_authorization` | Server-side authorization when authentication/protected resources exist |
+| `conditional_data_recovery` | Backup/export and recovery approach when persistent data matters |
+| `setup_documentation` | Reproducible setup, build, run, or test instructions |
+
+A blocked control is not a pass. Do not record overall project quality as PASS while a mandatory control is BLOCKED.
 
 ## 7. Engineering baseline
 Serialize this section as the required nested `engineering_baseline` object:
@@ -118,17 +143,19 @@ Serialize this section as the required nested `engineering_baseline` object:
 When serializing optional collections, use arrays for `blockers`, `risks`, and `approvals`; use the `quality` object only when quality evidence exists. Dates must use the schema's stated date/date-time formats.
 
 ## 11. Initialization checklist
-1. Confirm product brief and owner.
-2. Select `light`, `standard`, or `full` tier with rationale.
-3. Complete a Business Analysis discovery pass and identify unresolved questions.
-4. Run Project Intelligence research for decisions that need evidence.
-5. Establish product direction, outcome, and initial scope.
-6. Record lifecycle stage dispositions and revisit conditions.
-7. Draft architecture and a delivery plan.
-8. Pin the central Skills release/version and commit SHA.
-9. Define applicable gates and acceptance criteria.
-10. Record approvals, risks, and blockers.
-11. Confirm the first authorized next action.
+1. Confirm product brief and accountable owner.
+2. Select `light`, `standard`, or `full` tier with a written rationale.
+3. Record whether the project is operational; if so, name its technical maintainer, support expectation, and next maintenance review date.
+4. Record evidence for all seven mandatory minimum controls.
+5. Complete a Business Analysis discovery pass and identify unresolved questions.
+6. Run Project Intelligence research for decisions that need evidence.
+7. Establish product direction, outcome, and initial scope.
+8. Record lifecycle stage dispositions and revisit conditions.
+9. Draft architecture and a delivery plan.
+10. Pin the central Skills release/version and commit SHA.
+11. Define applicable gates and acceptance criteria.
+12. Record approvals, risks, and blockers.
+13. Confirm the first authorized next action.
 
 Do not mark initialization complete while material scope, risk, or architecture decisions remain unresolved. A decision may remain open if the project is explicitly blocked or the related work is deferred with owner visibility.
 
