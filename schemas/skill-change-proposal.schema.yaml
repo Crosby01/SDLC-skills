@@ -1,10 +1,12 @@
 $schema: "https://json-schema.org/draft/2020-12/schema"
 title: Central Skill Change Proposal
 type: object
-required: [proposal_id, created_at, source, classification, target, finding, proposed_change, regression, compatibility, status]
+required: [proposal_id, created_at, proposed_by, implementation_by, source, classification, target, finding, proposed_change, regression, compatibility, status]
 properties:
   proposal_id: { type: string, pattern: "^SCP-[0-9]{4,}$" }
   created_at: { type: string, format: date-time }
+  proposed_by: { type: string, minLength: 1 }
+  implementation_by: { type: string, minLength: 1 }
   source:
     type: object
     required: [project_id, repository, artifact, observed_at, evidence]

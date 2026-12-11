@@ -4,6 +4,7 @@
 - Created at (RFC 3339):
 - Status: DRAFT / PROPOSED / APPROVED / REJECTED / DEFERRED
 - Proposer:
+- Implementer:
 - Independent approver (if approved):
 - Pull request:
 

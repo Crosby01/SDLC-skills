@@ -1,5 +1,7 @@
 proposal_id: SCP-0001
 created_at: "2026-12-11T20:30:00Z"
+proposed_by: project-maintainer
+implementation_by: backend-engineer
 source:
   project_id: sample-api
   repository: example-org/sample-api
